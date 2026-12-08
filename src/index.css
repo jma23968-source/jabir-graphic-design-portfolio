@@ -2,55 +2,423 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ═══════════════════════════════════════════════════════════════════
+   JM — CV COLOR IDENTITY DESIGN SYSTEM
+   Primary Dark Green (Evergreen): #18322E
+   Primary Warm Ivory:             #FBF8F0
+   Secondary Gold Accent:          #D8B168
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  --brand-evergreen:        24 50 46;
+  --brand-evergreen-deep:   16 36 33;
+  --brand-evergreen-night:  19 40 36;
+  --brand-evergreen-light:  34 68 62;
+  --brand-evergreen-muted:  74 99 94;
+  --brand-ivory:            251 248 240;
+  --brand-ivory-soft:       242 236 224;
+  --brand-ivory-muted:      228 220 203;
+  --brand-gold:             216 177 104;
+  --brand-gold-deep:        184 144 72;
+  --brand-gold-readable:    141 107 47;
+  --glass-evergreen:        rgb(var(--brand-evergreen) / 0.78);
+  --glass-evergreen-border: rgb(var(--brand-ivory) / 0.14);
+  --glass-ivory:            rgb(var(--brand-ivory) / 0.76);
+  --glass-ivory-border:     rgb(var(--brand-evergreen) / 0.12);
+}
+
 @layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
   html {
     scroll-behavior: smooth;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: rgb(var(--brand-evergreen));
+    color: rgb(var(--brand-ivory));
   }
 
   body {
-    background-color: #F6F4EF;
-    color: #141414;
+    background-color: rgb(var(--brand-evergreen));
+    color: rgb(var(--brand-ivory));
+    font-family: 'Inter', sans-serif;
     overflow-x: hidden;
   }
 
-  /* Paper grain subtle overlay */
-  .paper-grain {
-    background-image: radial-gradient(rgba(20, 20, 20, 0.04) 1px, transparent 0);
-    background-size: 24px 24px;
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', sans-serif;
+    letter-spacing: -0.025em;
   }
 
-  /* Dark paper grain for contrast sections */
-  .paper-grain-dark {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
-    background-size: 24px 24px;
+  /* Custom CV-themed scrollbars */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--brand-evergreen-deep));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--brand-gold) / 0.45);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--brand-gold));
+  }
+
+  ::selection {
+    background: rgb(var(--brand-gold));
+    color: rgb(var(--brand-evergreen-deep));
+  }
+
+  /* Accessible focus indicators */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid rgb(var(--brand-gold));
+    outline-offset: 2px;
   }
 }
 
-/* Custom minimal scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+@layer components {
+  /* ── Subtle Organic Animated Background Shapes (Dark Evergreen & Ivory Tones) ── */
+  .organic-shape {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .organic-shape-evergreen {
+    background: radial-gradient(
+      circle at center,
+      rgb(var(--brand-evergreen-light) / 0.72) 0%,
+      rgb(var(--brand-evergreen-deep) / 0.35) 52%,
+      transparent 75%
+    );
+    animation: organic-drift-1 26s ease-in-out infinite;
+  }
+
+  .organic-shape-ivory-mist {
+    background: radial-gradient(
+      circle at center,
+      rgb(var(--brand-ivory) / 0.065) 0%,
+      rgb(var(--brand-gold) / 0.03) 45%,
+      transparent 72%
+    );
+    animation: organic-drift-2 32s ease-in-out infinite;
+  }
+
+  .organic-shape-soft-light {
+    background: radial-gradient(
+      circle at center,
+      rgb(var(--brand-evergreen) / 0.045) 0%,
+      rgb(var(--brand-gold) / 0.05) 45%,
+      transparent 72%
+    );
+    animation: organic-drift-2 30s ease-in-out infinite;
+  }
+
+  /* ── Frosted Glass Surfaces (Evergreen & Ivory) ── */
+  .glass-evergreen {
+    background: var(--glass-evergreen);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-evergreen-border);
+    box-shadow: 0 10px 32px rgba(10, 24, 22, 0.28), inset 0 1px 0 rgb(var(--brand-ivory) / 0.1);
+  }
+
+  .glass-evergreen-card {
+    background: rgb(var(--brand-ivory) / 0.05);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgb(var(--brand-ivory) / 0.12);
+    box-shadow: 0 8px 28px rgba(10, 24, 22, 0.22), inset 0 1px 0 rgb(var(--brand-ivory) / 0.08);
+  }
+
+  .glass-ivory {
+    background: var(--glass-ivory);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-ivory-border);
+    box-shadow: 0 8px 28px rgb(var(--brand-evergreen) / 0.06), inset 0 1px 0 rgb(var(--brand-ivory) / 0.7);
+  }
+
+  .glass-nav-evergreen {
+    background: rgb(var(--brand-evergreen) / 0.88);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border-bottom: 1px solid rgb(var(--brand-gold) / 0.22);
+    box-shadow: 0 8px 28px rgba(10, 24, 22, 0.28);
+  }
+
+  /* Glass Icon Containers */
+  .icon-glass-dark {
+    background: rgb(var(--brand-ivory) / 0.06);
+    border: 1px solid rgb(var(--brand-gold) / 0.28);
+    color: rgb(var(--brand-gold));
+    transition: transform 200ms cubic-bezier(0, 0, 0.2, 1),
+                border-color 200ms ease,
+                background-color 200ms ease;
+  }
+  .icon-glass-dark:hover,
+  .group:hover .icon-glass-dark {
+    transform: translateY(-2px);
+    border-color: rgb(var(--brand-gold));
+    background: rgb(var(--brand-gold) / 0.14);
+  }
+
+  .icon-glass-light {
+    background: rgb(var(--brand-evergreen) / 0.05);
+    border: 1px solid rgb(var(--brand-evergreen) / 0.14);
+    color: rgb(var(--brand-evergreen));
+    transition: transform 200ms cubic-bezier(0, 0, 0.2, 1),
+                border-color 200ms ease,
+                background-color 200ms ease;
+  }
+  .icon-glass-light:hover,
+  .group:hover .icon-glass-light {
+    transform: translateY(-2px);
+    border-color: rgb(var(--brand-gold));
+    background: rgb(var(--brand-gold) / 0.14);
+  }
+
+  /* Solid translucent fallbacks if backdrop-filter is unsupported */
+  @supports not ((backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px))) {
+    .glass-evergreen,
+    .glass-evergreen-card,
+    .glass-nav-evergreen {
+      background: rgb(var(--brand-evergreen-deep));
+    }
+    .glass-ivory {
+      background: rgb(var(--brand-ivory-soft));
+    }
+  }
+
+  /* ── Buttons ── */
+  .btn-ivory-primary {
+    background-color: rgb(var(--brand-ivory));
+    color: rgb(var(--brand-evergreen));
+    border: 1px solid rgb(var(--brand-ivory));
+    box-shadow: 0 6px 20px rgba(10, 24, 22, 0.24);
+    transition: transform 200ms cubic-bezier(0, 0, 0.2, 1),
+                background-color 200ms ease,
+                border-color 200ms ease,
+                box-shadow 200ms ease;
+  }
+  .btn-ivory-primary:hover {
+    transform: translateY(-2px);
+    background-color: rgb(var(--brand-ivory));
+    border-color: rgb(var(--brand-gold));
+    box-shadow: 0 10px 26px rgba(10, 24, 22, 0.32);
+  }
+
+  .btn-evergreen-primary {
+    background-color: rgb(var(--brand-evergreen));
+    color: rgb(var(--brand-ivory));
+    border: 1px solid rgb(var(--brand-evergreen));
+    box-shadow: 0 6px 20px rgb(var(--brand-evergreen) / 0.18);
+    transition: transform 200ms cubic-bezier(0, 0, 0.2, 1),
+                background-color 200ms ease,
+                border-color 200ms ease;
+  }
+  .btn-evergreen-primary:hover {
+    transform: translateY(-2px);
+    background-color: rgb(var(--brand-evergreen-deep));
+    border-color: rgb(var(--brand-gold));
+  }
+
+  .btn-glass-dark {
+    background: rgb(var(--brand-ivory) / 0.06);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgb(var(--brand-ivory) / 0.24);
+    color: rgb(var(--brand-ivory));
+    transition: transform 200ms cubic-bezier(0, 0, 0.2, 1),
+                border-color 200ms ease,
+                background-color 200ms ease;
+  }
+  .btn-glass-dark:hover {
+    transform: translateY(-2px);
+    background: rgb(var(--brand-ivory) / 0.12);
+    border-color: rgb(var(--brand-gold));
+  }
+
+  .btn-glass-light {
+    background: rgb(var(--brand-evergreen) / 0.04);
+    border: 1px solid rgb(var(--brand-evergreen) / 0.22);
+    color: rgb(var(--brand-evergreen));
+    transition: transform 200ms cubic-bezier(0, 0, 0.2, 1),
+                border-color 200ms ease,
+                background-color 200ms ease;
+  }
+  .btn-glass-light:hover {
+    transform: translateY(-2px);
+    background: rgb(var(--brand-evergreen) / 0.09);
+    border-color: rgb(var(--brand-gold));
+  }
+
+  /* ── Contact Form Inputs (Dark Evergreen Surface + Warm Ivory Inputs) ── */
+  .cv-input {
+    background-color: rgb(var(--brand-ivory));
+    color: rgb(var(--brand-evergreen));
+    border: 1.5px solid rgb(var(--brand-ivory) / 0.4);
+    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  }
+  .cv-input::placeholder {
+    color: rgb(var(--brand-evergreen-muted));
+  }
+  .cv-input:focus {
+    outline: none;
+    background-color: rgb(var(--brand-ivory));
+    border-color: rgb(var(--brand-gold));
+    box-shadow: 0 0 0 3px rgb(var(--brand-gold) / 0.28);
+  }
+
+  /* ── Scroll Reveal ── */
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.55s cubic-bezier(0, 0, 0.2, 1), transform 0.55s cubic-bezier(0, 0, 0.2, 1);
+  }
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-on-scroll[data-delay="100"] { transition-delay: 0.08s; }
+  .reveal-on-scroll[data-delay="200"] { transition-delay: 0.16s; }
+  .reveal-on-scroll[data-delay="300"] { transition-delay: 0.24s; }
+
+  .brand-monogram-tint {
+    background-color: rgb(var(--brand-ivory));
+    mask-image: var(--brand-monogram-mask);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    -webkit-mask-image: var(--brand-monogram-mask);
+    -webkit-mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+  }
+
+  .brand-monogram-image {
+    opacity: 0;
+  }
+
+  /* ── Subtle 3D Tilt Wrapper (Desktop Hero & Featured) ── */
+  .tilt-3d-wrapper {
+    perspective: 1000px;
+  }
+  .tilt-3d-card {
+    transform-style: preserve-3d;
+    transition: transform 0.1s linear, box-shadow 220ms ease, border-color 220ms ease;
+    will-change: transform;
+  }
+  .specular-glare {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgb(var(--brand-gold) / 0.1) 0%,
+      rgb(var(--brand-ivory) / 0.05) 30%,
+      transparent 60%
+    );
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 220ms ease;
+  }
+  .tilt-3d-card:hover .specular-glare {
+    opacity: 1;
+  }
 }
 
-::-webkit-scrollbar-track {
-  background: #F6F4EF;
+@supports not ((mask-image: url("")) or (-webkit-mask-image: url(""))) {
+  .brand-monogram-tint {
+    display: none;
+  }
+
+  .brand-monogram-image {
+    opacity: 1;
+    filter: grayscale(1) brightness(0) invert(0.98);
+  }
 }
 
-::-webkit-scrollbar-thumb {
-  background: #C7C3B8;
-  border-radius: 4px;
+/* ── Global Keyframes ── */
+@keyframes organic-drift-1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(3vw, -2vh, 0) scale(1.04); }
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #176BFF;
+@keyframes organic-drift-2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(-3vw, 2vh, 0) scale(1.04); }
 }
 
-/* Accessible reduced motion support */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.45; transform: scale(0.85); }
+}
+
+/* ── Bangladesh Watermark Nighttime Animations (25–40s ultra-slow motion) ── */
+.night-ambient-drift {
+  will-change: transform;
+  animation: organic-drift-2 36s ease-in-out infinite;
+}
+
+.bangladesh-watermark-float {
+  will-change: transform, opacity;
+  animation: bangladesh-breathe 30s ease-in-out infinite;
+}
+
+.bangladesh-sheen-sweep {
+  will-change: transform;
+  animation: bangladesh-sheen 34s ease-in-out infinite;
+}
+
+@media (max-width: 767px) {
+  .bangladesh-watermark-float,
+  .night-ambient-drift {
+    animation: none;
+  }
+}
+
+@keyframes bangladesh-breathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) scale(1.012);
+    opacity: 1;
+  }
+}
+
+@keyframes bangladesh-sheen {
+  0%, 18% {
+    transform: translate3d(-140px, 0, 0) skewX(-18deg);
+  }
+  60%, 100% {
+    transform: translate3d(780px, 0, 0) skewX(-18deg);
+  }
+}
+
+/* ── Reduced Motion ── */
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  .organic-shape,
+  .night-ambient-drift,
+  .bangladesh-watermark-float,
+  .bangladesh-sheen-sweep {
+    animation: none !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }

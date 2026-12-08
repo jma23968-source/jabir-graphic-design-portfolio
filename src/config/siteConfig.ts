@@ -1,36 +1,29 @@
 /**
- * SITE CONFIGURATION & METADATA
- * JABIR MAHMUD KAWSAR — Graphic Designer & Visual Creator
+ * CENTRAL SITE CONFIGURATION
+ * Single source of truth for personal details, contact channels, and social links.
+ * Edit values here to update across the entire portfolio.
  */
 
-export const SITE_CONFIG = {
-  designer: {
-    fullName: 'JABIR MAHMUD KAWSAR',
-    shortName: 'JABIR MAHMUD',
-    monogram: 'JM',
-    title: 'Graphic Designer & Visual Creator',
-    location: 'Comilla, Bangladesh',
-    email: 'jabirmahmudk@gmail.com',
-    behanceUrl: 'https://www.behance.net/jabirmahmudk',
+export const siteConfig = {
+  name: 'JABIR MAHMUD KAWSAR',
+  displayName: 'Jabir Mahmud Kawsar',
+  brand: 'JM',
+  brandTitle: 'JM — JABIR MAHMUD KAWSAR',
+  logoPath: './images/jm-logo-display.png',
+  logoAlt: 'JM Official Logo',
+  role: 'Graphic Designer',
+  positioning: 'Developing Graphic Designer focused on modern visual communication.',
+  location: 'Comilla, Bangladesh',
+  experience: '2 Years of Learning & Personal Practice',
+  experienceFull: '2 Years of Graphic Design Learning and Personal Practice.',
+  email: 'jabirmahmudk@gmail.com',
+  phone: '+8801629033291',
+  whatsappUrl: 'https://wa.me/8801629033291',
+  social: {
+    behance: 'https://www.behance.net/jabirmahmudk',
+    linkedin: 'https://www.linkedin.com/in/jabirmahmudkawsar',
+    facebook: 'https://www.facebook.com/Jabirmahmudd/',
   },
-  meta: {
-    siteTitle: 'JABIR MAHMUD KAWSAR — Graphic Designer & Visual Creator',
-    siteDescription: 'Portfolio of Jabir Mahmud Kawsar, a graphic designer & visual creator from Comilla, Bangladesh specializing in packaging, advertising, brand identity, and print design.',
-    siteUrl: 'https://jma23968-source.github.io/jabir-graphic-design-portfolio/',
-    themeColor: '#140408',
-  },
-  navigation: [
-    { label: 'HOME', href: '#home', id: 'home' },
-    { label: 'WORK', href: '#work', id: 'work' },
-    { label: 'ABOUT', href: '#about', id: 'about' },
-    { label: 'SERVICES', href: '#services', id: 'services' },
-    { label: 'CONTACT', href: '#contact', id: 'contact' },
-  ],
-  categories: [
-    'Packaging Design',
-    'Product Advertising',
-    'Print & Editorial',
-    'Visual Identity',
-    'Promotional Media',
-  ],
+  contactEndpoint: 'https://formspree.io/f/meaarbrn',
+  tagline: 'Thoughtful visuals. Clear communication.',
 } as const;

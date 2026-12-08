@@ -2,141 +2,84 @@
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-
-    <!-- ============================================================
-         SECURITY META HEADERS
-         Note: HTTP-level headers (CSP, HSTS, etc.) are set in
-         public/_headers for GitHub Pages / Netlify / Cloudflare.
-         The meta equivalents below provide defense-in-depth for
-         environments that do not support custom response headers.
-         ============================================================ -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#18322E" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
-    <!-- Content-Security-Policy meta tag — keeps inline styles from Tailwind
-         working while blocking dangerous injections.
-         'unsafe-inline' is required only for Tailwind JIT inline styles
-         loaded from CDN / Google Fonts during SSR; the Vite build inlines
-         nothing dynamic so this remains safe in production. -->
-    <meta http-equiv="Content-Security-Policy"
-      content="
-        default-src 'self';
-        script-src  'self' 'unsafe-inline';
-        style-src   'self' 'unsafe-inline' https://fonts.googleapis.com;
-        font-src    'self' https://fonts.gstatic.com;
-        img-src     'self' data: https: blob:;
-        connect-src 'self';
-        frame-src   'none';
-        object-src  'none';
-        base-uri    'self';
-        form-action 'self' mailto:;
-      " />
-    <meta http-equiv="Permissions-Policy"
-      content="camera=(), microphone=(), geolocation=(), payment=()" />
 
-    <!-- ============================================================
-         CORE VIEWPORT & THEME
-         ============================================================ -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#140408" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="format-detection" content="telephone=no" />
-
-    <!-- ============================================================
-         FAVICON & APP ICONS
-         ============================================================ -->
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="apple-touch-icon" href="./favicon.svg" />
-    <link rel="manifest" href="./site.webmanifest" crossorigin="use-credentials" />
-
-    <!-- ============================================================
-         PRIMARY SEO METADATA
-         ============================================================ -->
-    <title>JABIR MAHMUD KAWSAR — Graphic Designer &amp; Visual Creator</title>
-    <meta name="description"
-      content="Portfolio of Jabir Mahmud Kawsar, a graphic designer &amp; visual creator from Comilla, Bangladesh. Specializing in packaging design, brand identity, poster design, social media graphics, and photo compositing." />
-    <meta name="author" content="Jabir Mahmud Kawsar" />
+    <!-- Primary SEO -->
+    <title>JABIR MAHMUD KAWSAR | Graphic Designer</title>
+    <meta name="description" content="Explore the portfolio of JABIR MAHMUD KAWSAR, a graphic designer based in Comilla, Bangladesh, specializing in graphic design, social media visuals, posters, thumbnails, and photo editing." />
+    <meta name="author" content="JABIR MAHMUD KAWSAR" />
     <meta name="robots" content="index, follow" />
-    <meta name="keywords"
-      content="graphic designer, visual creator, packaging design, brand identity, poster design, social media design, photo editing, Comilla, Bangladesh, Jabir Mahmud Kawsar" />
-    <link rel="canonical" href="https://jma23968-source.github.io/jabir-graphic-design-portfolio/" />
+    <meta name="keywords" content="Graphic Designer Bangladesh, Graphic Designer Comilla, Jabir Mahmud Kawsar, JM Graphic Designer, Adobe Photoshop, Adobe Illustrator, Social Media Design, Poster Design, Thumbnail Design, Photo Editing" />
 
-    <!-- ============================================================
-         OPEN GRAPH (Facebook, LinkedIn, WhatsApp)
-         ============================================================ -->
+    <!-- Open Graph / Social -->
     <meta property="og:type"        content="website" />
-    <meta property="og:url"         content="https://jma23968-source.github.io/jabir-graphic-design-portfolio/" />
-    <meta property="og:title"       content="JABIR MAHMUD KAWSAR — Graphic Designer &amp; Visual Creator" />
-    <meta property="og:description" content="Ideas, Made Visible. With Purpose. Graphic designer &amp; visual creator from Comilla, Bangladesh." />
-    <meta property="og:image"       content="https://jma23968-source.github.io/jabir-graphic-design-portfolio/images/og-preview.jpg" />
-    <meta property="og:image:alt"   content="Jabir Mahmud Kawsar — Graphic Design Portfolio" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:title"       content="JABIR MAHMUD KAWSAR | Graphic Designer" />
+    <meta property="og:description" content="Explore the portfolio of JABIR MAHMUD KAWSAR, a graphic designer based in Comilla, Bangladesh, specializing in graphic design, social media visuals, posters, thumbnails, and photo editing." />
+    <meta property="og:image"       content="./images/jabir-portrait.jpg" />
+    <meta property="og:image:alt"   content="JABIR MAHMUD KAWSAR — Graphic Designer" />
     <meta property="og:locale"      content="en_US" />
-    <meta property="og:site_name"   content="Jabir Mahmud Kawsar Portfolio" />
 
-    <!-- ============================================================
-         TWITTER / X CARD
-         ============================================================ -->
+    <!-- Twitter / X -->
     <meta name="twitter:card"        content="summary_large_image" />
-    <meta name="twitter:title"       content="JABIR MAHMUD KAWSAR — Graphic Designer &amp; Visual Creator" />
-    <meta name="twitter:description" content="Ideas, Made Visible. Graphic designer from Comilla, Bangladesh." />
-    <meta name="twitter:image"       content="https://jma23968-source.github.io/jabir-graphic-design-portfolio/images/og-preview.jpg" />
+    <meta name="twitter:title"       content="JABIR MAHMUD KAWSAR | Graphic Designer" />
+    <meta name="twitter:description" content="Explore the portfolio of JABIR MAHMUD KAWSAR, a graphic designer based in Comilla, Bangladesh, specializing in graphic design, social media visuals, posters, thumbnails, and photo editing." />
+    <meta name="twitter:image"       content="./images/jabir-portrait.jpg" />
 
-    <!-- ============================================================
-         GOOGLE FONTS — performance-optimised loading
-         ============================================================ -->
+    <!-- Favicon & Manifest -->
+    <link rel="icon" type="image/png" href="./images/jm-logo.png" />
+    <link rel="apple-touch-icon"      href="./images/jm-logo.png" />
+    <link rel="manifest"              href="./site.webmanifest" />
+
+    <!-- Google Fonts: Sora (Headings) + Inter (Body) + JetBrains Mono (Labels) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <!-- ============================================================
-         SCHEMA.ORG STRUCTURED DATA (JSON-LD)
-         Helps Google display rich cards for the portfolio.
-         ============================================================ -->
+    <!-- Schema.org ProfilePage Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "ProfilePage",
-      "name": "JABIR MAHMUD KAWSAR — Graphic Designer & Visual Creator",
-      "url": "https://jma23968-source.github.io/jabir-graphic-design-portfolio/",
-      "description": "Portfolio of Jabir Mahmud Kawsar, graphic designer & visual creator from Comilla, Bangladesh.",
+      "name": "JABIR MAHMUD KAWSAR | Graphic Designer",
       "mainEntity": {
         "@type": "Person",
-        "name": "Jabir Mahmud Kawsar",
-        "jobTitle": "Graphic Designer & Visual Creator",
-        "url": "https://www.behance.net/jabirmahmudk",
+        "name": "JABIR MAHMUD KAWSAR",
+        "alternateName": "JM",
+        "jobTitle": "Graphic Designer",
         "email": "jabirmahmudk@gmail.com",
+        "telephone": "+8801629033291",
+        "url": "https://www.behance.net/jabirmahmudk",
+        "sameAs": [
+          "https://www.behance.net/jabirmahmudk",
+          "https://www.linkedin.com/in/jabirmahmudkawsar",
+          "https://www.facebook.com/Jabirmahmudd/"
+        ],
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Comilla",
           "addressCountry": "BD"
         },
-        "sameAs": [
-          "https://www.behance.net/jabirmahmudk"
-        ],
         "knowsAbout": [
           "Graphic Design",
-          "Packaging Design",
-          "Brand Identity",
-          "Poster Design",
+          "Adobe Photoshop",
+          "Adobe Illustrator",
+          "Canva",
           "Social Media Design",
           "Photo Editing",
-          "Adobe Photoshop",
-          "Adobe Illustrator"
+          "Visual Composition",
+          "Poster Design",
+          "Promotional Graphics",
+          "Thumbnail Design"
         ]
       }
     }
     </script>
 
-    <!-- ============================================================
-         REDUCED-MOTION ACCESSIBILITY OVERRIDE
-         Disables CSS animations for users with prefers-reduced-motion.
-         Framer Motion respects this via its built-in reducedMotion hook.
-         ============================================================ -->
     <style>
+      html, body { background-color: #18322E; color: #FBF8F0; }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after {
           animation-duration: 0.01ms !important;
@@ -147,7 +90,7 @@
       }
     </style>
   </head>
-  <body class="bg-ivory text-ink selection:bg-cobalt selection:text-white font-sans antialiased overflow-x-hidden">
+  <body class="bg-evergreen text-ivory font-body antialiased overflow-x-hidden">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

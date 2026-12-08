@@ -1,281 +1,400 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Mail, ExternalLink, Copy, Check, Send, MapPin, Sparkles } from 'lucide-react';
-import { SITE_CONFIG } from '../../config/siteConfig';
-import { MagneticButton } from '../../components/common/MagneticButton';
-import { generateSafeMailto, sanitizeHeaderInput, sanitizeMessageBody } from '../../utils/security';
+import {
+  Mail,
+  Phone,
+  ExternalLink,
+  Copy,
+  Check,
+  Send,
+  MapPin,
+  AlertCircle,
+  Loader2,
+} from 'lucide-react';
+import { DESIGNER, CONTACT_DATA } from '../../data/siteData';
+import { sanitizeHeaderInput, sanitizeMessageBody } from '../../utils/security';
+import { BangladeshWatermark } from '../../components/background/BangladeshWatermark';
 
 export const Contact: React.FC = () => {
   const [copied, setCopied] = useState(false);
-  const [senderName, setSenderName] = useState('');
-  const [projectType, setProjectType] = useState('Packaging Design');
-  const [projectMessage, setProjectMessage] = useState('');
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [projectType, setProjectType] = useState('Logo Design');
+  const [message, setMessage] = useState('');
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText(SITE_CONFIG.designer.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [errorStatus, setErrorStatus] = useState<string | null>(null);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(DESIGNER.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard fallback ignored gracefully
+    }
   };
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const mailtoUri = generateSafeMailto({
-      recipientEmail: SITE_CONFIG.designer.email,
-      senderName,
-      projectType,
-      projectMessage,
-    });
-    window.location.href = mailtoUri;
+    if (isSubmitting) return;
+
+    setErrorStatus(null);
+
+    const safeName = sanitizeHeaderInput(fullName, 100);
+    const safeEmail = sanitizeHeaderInput(email, 120);
+    const safeType = sanitizeHeaderInput(projectType, 100);
+    const safeMessage = sanitizeMessageBody(message, 2500);
+
+    if (!safeName) {
+      setErrorStatus('Please enter your full name.');
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(safeEmail)) {
+      setErrorStatus('Please provide a valid email address.');
+      return;
+    }
+
+    if (!safeMessage) {
+      setErrorStatus('Please enter your project details or message.');
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch(DESIGNER.formspreeEndpoint, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: safeName,
+          email: safeEmail,
+          projectType: safeType,
+          message: safeMessage,
+        }),
+      });
+
+      if (response.ok) {
+        setIsSubmitted(true);
+        setFullName('');
+        setEmail('');
+        setMessage('');
+      } else {
+        const data = await response.json().catch(() => null);
+        if (data && Array.isArray(data.errors) && data.errors.length > 0) {
+          setErrorStatus(
+            data.errors.map((err: { message?: string }) => err.message || 'Validation error').join(', ')
+          );
+        } else {
+          setErrorStatus(
+            `Unable to send message right now (status ${response.status}). Please email ${DESIGNER.email} directly.`
+          );
+        }
+      }
+    } catch {
+      setErrorStatus(
+        `Network error while sending message. Please reach out directly at ${DESIGNER.email}.`
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <section id="contact" className="py-24 md:py-36 px-6 md:px-12 bg-gradient-to-b from-[#1C050B] via-[#120307] to-[#0A0204] text-white relative overflow-hidden paper-grain-dark">
-      {/* Background Lighting Accents */}
-      <div className="absolute top-1/3 left-1/4 w-[450px] h-[450px] rounded-full bg-magenta/15 blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-[450px] h-[450px] rounded-full bg-cobalt/15 blur-[130px] pointer-events-none" />
+    <section
+      id="contact"
+      className="relative bg-evergreen/96 text-ivory py-20 md:py-28 px-6 md:px-12 border-t border-gold/22 text-left overflow-hidden"
+      aria-labelledby="contact-heading"
+    >
+      <BangladeshWatermark variant="ambient" />
+      <div className="max-w-7xl mx-auto space-y-14 relative z-10">
+        {/* Section Header */}
+        <div className="max-w-2xl reveal-on-scroll">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-gold mb-3 flex items-center gap-2.5">
+            <span className="w-5 h-px bg-gold" />
+            <span>08 / Contact</span>
+          </p>
+          <h2
+            id="contact-heading"
+            className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-ivory tracking-tight"
+          >
+            {CONTACT_DATA.headline}
+          </h2>
+          <p className="font-body text-base text-ivory/78 mt-3">
+            {CONTACT_DATA.supportingText}
+          </p>
+        </div>
 
-      {/* Top Animated Gradient Accent Line */}
-      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-magenta via-cobalt to-transparent" />
-
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Column: Heading & Contact Info (7 cols) */}
-          <div className="lg:col-span-7">
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="flex items-center gap-2 mb-4"
-            >
-              <span className="w-2 h-2 rounded-full bg-magenta animate-ping" />
-              <span className="font-mono text-xs uppercase tracking-widest text-cyanAccent">
-                INITIATE A CONVERSATION
-              </span>
-            </motion.div>
-
-            <div className="overflow-hidden mb-6">
-              <motion.h2
-                initial={{ y: '100%', opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="font-headline text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight"
-              >
-                Have an idea?<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyanAccent via-white to-magenta">
-                  Let's make it visible.
-                </span>
-              </motion.h2>
-            </div>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.15 }}
-              className="text-lg md:text-xl text-white/75 max-w-xl font-normal leading-relaxed mb-8"
-            >
-              Have a design project in mind? Get in touch and tell me a little about it.
-            </motion.p>
-
-            {/* Direct Contact Cards */}
-            <div className="space-y-4 max-w-lg mb-8">
-              {/* Email Card with Copy Action */}
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-4 backdrop-blur-xs hover:border-magenta transition-colors"
-              >
-                <div className="flex items-center gap-3 overflow-hidden">
-                  <div className="p-2.5 rounded-xl bg-cobalt/20 text-cyanAccent">
-                    <Mail className="w-5 h-5" />
+        {/* 2-Column Contact Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left Column: Direct Channels (5 cols) */}
+          <div className="lg:col-span-5 space-y-8 reveal-on-scroll">
+            <div className="divide-y divide-ivory/12 border-y border-ivory/12">
+              {/* Email */}
+              <div className="py-5 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="w-10 h-10 rounded-xl icon-glass-dark flex items-center justify-center shrink-0">
+                    <Mail size={18} strokeWidth={1.75} />
                   </div>
-                  <div className="overflow-hidden">
-                    <p className="font-mono text-[10px] text-white/50 uppercase tracking-wider">
-                      DIRECT EMAIL ADDRESS
-                    </p>
-                    <a 
-                      href={`mailto:${SITE_CONFIG.designer.email}`}
-                      className="text-white hover:text-cyanAccent font-mono text-sm md:text-base font-semibold truncate block transition-colors"
+                  <div className="min-w-0">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-gold block">
+                      Email
+                    </span>
+                    <a
+                      href={`mailto:${DESIGNER.email}`}
+                      className="font-medium text-sm text-ivory hover:text-gold transition-colors truncate block mt-0.5"
                     >
-                      {SITE_CONFIG.designer.email}
+                      {DESIGNER.email}
                     </a>
                   </div>
                 </div>
 
                 <button
+                  type="button"
                   onClick={copyEmail}
-                  className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-magenta hover:text-white text-white text-xs font-mono transition-colors flex items-center gap-1.5 shrink-0"
-                  aria-label="Copy email address to clipboard"
+                  className="px-3 py-1.5 rounded-full bg-evergreen-deep border border-ivory/16 text-xs text-ivory/85 hover:border-gold transition-colors flex items-center gap-1.5 cursor-pointer shrink-0"
+                  aria-label="Copy email address"
                 >
                   {copied ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-green-400" />
-                      <span className="text-green-400">COPIED</span>
+                      <Check size={12} strokeWidth={1.75} className="text-gold" />
+                      <span className="text-gold">Copied</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3.5 h-3.5 text-white/70" />
-                      <span>COPY</span>
+                      <Copy size={12} strokeWidth={1.75} />
+                      <span>Copy</span>
                     </>
                   )}
                 </button>
-              </motion.div>
+              </div>
 
-              {/* Behance Link Card */}
-              <motion.a
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.28 }}
-                href={SITE_CONFIG.designer.behanceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-magenta flex items-center justify-between gap-4 backdrop-blur-xs transition-colors block"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-magenta/20 text-magenta">
-                    <Sparkles className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <p className="font-mono text-[10px] text-white/50 uppercase tracking-wider">
-                      OFFICIAL BEHANCE PORTFOLIO
-                    </p>
-                    <p className="text-white group-hover:text-cyanAccent font-mono text-sm md:text-base font-semibold transition-colors">
-                      behance.net/jabirmahmudk
-                    </p>
-                  </div>
+              {/* Phone */}
+              <div className="py-5 flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-xl icon-glass-dark flex items-center justify-center shrink-0">
+                  <Phone size={18} strokeWidth={1.75} />
                 </div>
+                <div>
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-gold block">
+                    Phone
+                  </span>
+                  <a
+                    href={DESIGNER.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-sm text-ivory hover:text-gold transition-colors mt-0.5 inline-flex items-center gap-1.5"
+                  >
+                    <span>{DESIGNER.phone}</span>
+                    <ExternalLink size={12} strokeWidth={1.75} className="text-gold" />
+                  </a>
+                </div>
+              </div>
 
-                <ExternalLink className="w-4 h-4 text-white/50 group-hover:text-magenta transition-colors" />
-              </motion.a>
-
-              {/* Location Tag */}
-              <div className="flex items-center gap-2 text-xs font-mono text-white/50 px-2">
-                <MapPin className="w-3.5 h-3.5 text-cyanAccent" />
-                <span>COMILLA, BANGLADESH • OPEN FOR FREELANCE & CREATIVE INQUIRIES</span>
+              {/* Location */}
+              <div className="py-5 flex items-start gap-3.5">
+                <div className="w-10 h-10 rounded-xl icon-glass-dark flex items-center justify-center shrink-0">
+                  <MapPin size={18} strokeWidth={1.75} />
+                </div>
+                <div>
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-gold block">
+                    Location
+                  </span>
+                  <p className="font-medium text-sm text-ivory mt-0.5">
+                    {DESIGNER.location}
+                  </p>
+                </div>
               </div>
             </div>
 
-            {/* Quick Action Buttons with Magnetic Touch and Magenta Highlights */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.35 }}
-              className="flex flex-wrap items-center gap-4"
-            >
-              <MagneticButton href={`mailto:${SITE_CONFIG.designer.email}?subject=Project%20Inquiry%20%E2%80%94%20Jabir%20Mahmud%20Kawsar`}>
-                <div className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-cobalt hover:bg-gradient-to-r hover:from-cobalt hover:to-magenta text-white font-mono text-xs tracking-wider font-semibold shadow-lg shadow-cobalt/25 hover:shadow-magenta/30 transition-all">
-                  <Mail className="w-4 h-4" />
-                  <span>LET'S TALK ABOUT YOUR PROJECT</span>
-                </div>
-              </MagneticButton>
-
-              <MagneticButton href={SITE_CONFIG.designer.behanceUrl} target="_blank" rel="noopener noreferrer">
-                <div className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 hover:border-magenta font-mono text-xs tracking-wider font-semibold transition-all">
-                  <span>EXPLORE MY BEHANCE</span>
-                  <ExternalLink className="w-4 h-4 text-cyanAccent" />
-                </div>
-              </MagneticButton>
-            </motion.div>
+            {/* Verified Profiles */}
+            <div className="space-y-3">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-gold block">
+                Profiles
+              </span>
+              <div className="flex flex-wrap gap-2.5 text-xs">
+                {[
+                  { label: 'Behance', href: DESIGNER.behance },
+                  { label: 'LinkedIn', href: DESIGNER.linkedin },
+                  { label: 'Facebook', href: DESIGNER.facebook },
+                ].map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2 rounded-full btn-glass-dark inline-flex items-center gap-1.5"
+                  >
+                    <span>{social.label}</span>
+                    <ExternalLink size={12} strokeWidth={1.75} className="text-gold" />
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
-          {/* Right Column: Project Brief Draft Helper (5 cols) */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 30 }}
-            whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="lg:col-span-5"
-          >
-            <div className="p-6 md:p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md relative shadow-2xl hover:border-white/20 transition-colors">
-              <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
-                <h3 className="font-headline font-bold text-lg text-white flex items-center gap-2">
-                  <Send className="w-4 h-4 text-magenta" />
-                  <span>Quick Inquiry Assistant</span>
-                </h3>
-                <span className="font-mono text-[10px] text-white/40 uppercase">
-                  DIRECT EMAIL LAUNCHER
-                </span>
-              </div>
-
-              <p className="text-xs text-white/70 mb-5 leading-relaxed font-normal">
-                Fill in your project details below to format an immediate email message to Jabir Mahmud Kawsar.
+          {/* Right Column: Frosted Evergreen Panel + Warm Ivory Form Fields (7 cols) */}
+          <div className="lg:col-span-7 glass-evergreen-card rounded-2xl p-6 sm:p-8 reveal-on-scroll" data-delay="200">
+            <div className="pb-5 mb-6 border-b border-ivory/12">
+              <h3 className="font-heading font-bold text-xl text-ivory">
+                Send a Message
+              </h3>
+              <p className="text-xs sm:text-sm text-ivory/75 mt-1">
+                Share your requirements and I will respond directly via email.
               </p>
+            </div>
 
-              <form 
-                onSubmit={handleFormSubmit}
-                className="space-y-4"
+            {isSubmitted ? (
+              <div
+                role="status"
+                aria-live="polite"
+                className="p-8 rounded-xl bg-evergreen-deep border border-gold/45 text-center space-y-3"
               >
-                <div>
-                  <label htmlFor="name-input" className="block text-xs font-mono uppercase text-white/60 mb-1.5">
-                    Your Name / Brand
-                  </label>
-                  <input
-                    id="name-input"
-                    type="text"
-                    maxLength={100}
-                    value={senderName}
-                    onChange={(e) => setSenderName(sanitizeHeaderInput(e.target.value, 100))}
-                    placeholder="e.g. Sarah Jenkins or Studio Apex"
-                    className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm focus:outline-hidden focus:border-magenta transition-colors font-sans placeholder:text-white/30"
-                  />
+                <div className="w-11 h-11 rounded-full bg-gold/15 border border-gold/50 text-gold flex items-center justify-center mx-auto">
+                  <Check size={20} strokeWidth={1.75} />
+                </div>
+                <h4 className="font-heading font-semibold text-lg text-ivory">
+                  Message Sent
+                </h4>
+                <p className="text-xs sm:text-sm text-ivory/80 max-w-sm mx-auto leading-relaxed">
+                  Thank you for reaching out. Your message has been received and {DESIGNER.displayName} will reply shortly.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setIsSubmitted(false)}
+                  className="mt-2 px-5 py-2.5 rounded-full btn-ivory-primary text-xs font-semibold cursor-pointer"
+                >
+                  Send Another Message
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Full Name */}
+                  <div>
+                    <label
+                      htmlFor="full-name"
+                      className="block font-mono text-[11px] uppercase tracking-wider text-ivory/88 mb-1.5"
+                    >
+                      Full Name *
+                    </label>
+                    <input
+                      id="full-name"
+                      name="name"
+                      type="text"
+                      required
+                      maxLength={100}
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      placeholder="Your name"
+                      className="w-full px-4 py-3 rounded-xl cv-input text-sm"
+                    />
+                  </div>
+
+                  {/* Email Address */}
+                  <div>
+                    <label
+                      htmlFor="email-address"
+                      className="block font-mono text-[11px] uppercase tracking-wider text-ivory/88 mb-1.5"
+                    >
+                      Email Address *
+                    </label>
+                    <input
+                      id="email-address"
+                      name="email"
+                      type="email"
+                      required
+                      maxLength={120}
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      className="w-full px-4 py-3 rounded-xl cv-input text-sm"
+                    />
+                  </div>
                 </div>
 
+                {/* Project Type */}
                 <div>
-                  <label htmlFor="project-type-select" className="block text-xs font-mono uppercase text-white/60 mb-1.5">
-                    Project Category
+                  <label
+                    htmlFor="project-type"
+                    className="block font-mono text-[11px] uppercase tracking-wider text-ivory/88 mb-1.5"
+                  >
+                    Project Type
                   </label>
                   <select
-                    id="project-type-select"
+                    id="project-type"
+                    name="projectType"
                     value={projectType}
                     onChange={(e) => setProjectType(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#140408] border border-white/15 text-white text-sm focus:outline-hidden focus:border-magenta transition-colors font-sans"
+                    className="w-full px-4 py-3 rounded-xl cv-input text-sm"
                   >
-                    <option value="Packaging Design">Packaging Design</option>
-                    <option value="Product Advertising">Product Advertising</option>
-                    <option value="Print & Flyer Design">Print & Flyer Design</option>
-                    <option value="Visual Identity & Branding">Visual Identity & Branding</option>
+                    <option value="Logo Design">Logo Design</option>
+                    <option value="Poster Design">Poster Design</option>
+                    <option value="YouTube Thumbnail Design">YouTube Thumbnail Design</option>
                     <option value="Social Media Graphics">Social Media Graphics</option>
-                    <option value="Photo Editing & Composition">Photo Editing & Composition</option>
+                    <option value="Promotional Banner Design">Promotional Banner Design</option>
+                    <option value="Photo Editing">Photo Editing</option>
+                    <option value="General Inquiry">General Inquiry</option>
                   </select>
                 </div>
 
+                {/* Message */}
                 <div>
-                  <label htmlFor="project-brief-input" className="block text-xs font-mono uppercase text-white/60 mb-1.5">
-                    Project Brief / Message
+                  <label
+                    htmlFor="message"
+                    className="block font-mono text-[11px] uppercase tracking-wider text-ivory/88 mb-1.5"
+                  >
+                    Message *
                   </label>
                   <textarea
-                    id="project-brief-input"
-                    rows={3}
-                    maxLength={2000}
-                    value={projectMessage}
-                    onChange={(e) => setProjectMessage(sanitizeMessageBody(e.target.value, 2000))}
-                    placeholder="Tell me a bit about your visual goals, timeline, and expectations..."
-                    className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm focus:outline-hidden focus:border-magenta transition-colors font-sans placeholder:text-white/30 resize-none"
+                    id="message"
+                    name="message"
+                    required
+                    rows={4}
+                    maxLength={2500}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Describe your project idea, timeline, or design goals..."
+                    className="w-full px-4 py-3 rounded-xl cv-input text-sm resize-none"
                   />
                 </div>
 
-                <MagneticButton className="w-full">
-                  <button
-                    type="submit"
-                    className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-cobalt to-magenta hover:from-cobalt-dark hover:to-magenta-dark text-white font-mono text-xs tracking-wider font-semibold transition-all shadow-md flex items-center justify-center gap-2 hover:shadow-magenta/30 cursor-pointer"
+                {/* Error Feedback */}
+                {errorStatus && (
+                  <div
+                    role="alert"
+                    className="p-3.5 rounded-xl bg-evergreen-deep border border-gold text-xs text-ivory flex items-center gap-2.5"
                   >
-                    <Send className="w-4 h-4" />
-                    <span>OPEN EMAIL CLIENT WITH BRIEF</span>
-                  </button>
-                </MagneticButton>
+                    <AlertCircle size={16} strokeWidth={1.75} className="shrink-0 text-gold" />
+                    <span>{errorStatus}</span>
+                  </div>
+                )}
 
-                <p className="text-[11px] font-mono text-center text-white/40 pt-1">
-                  Sends directly to <span className="text-cyanAccent">{SITE_CONFIG.designer.email}</span>
-                </p>
+                {/* Submit Button */}
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full min-h-[48px] py-3.5 px-6 rounded-full btn-ivory-primary font-heading font-semibold text-xs tracking-wider uppercase cursor-pointer flex items-center justify-center gap-2 disabled:opacity-55 disabled:cursor-not-allowed"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 size={16} strokeWidth={1.75} className="animate-spin" />
+                      <span>Sending Message...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send size={15} strokeWidth={1.75} />
+                      <span>Send Message</span>
+                    </>
+                  )}
+                </button>
               </form>
-            </div>
-          </motion.div>
+            )}
+          </div>
         </div>
       </div>
     </section>

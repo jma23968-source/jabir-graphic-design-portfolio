@@ -1,21 +1,26 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
-// Layout components
+// Background layers
+import { AuroraBackground } from './components/background/AuroraBackground';
+import { DustCanvas } from './components/background/DustCanvas';
+
+// Navigation & Layout Components
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 
-// Common / utility components
-import { CustomCursor } from './components/common/CustomCursor';
-import { ImageUploadNotice } from './components/common/ImageUploadNotice';
-
-// Portfolio modal
+// Project Modal
 import { ProjectModal } from './components/portfolio/ProjectModal';
 
-// Page sections
+// Main Page Sections (All 12 Website Sections)
 import { Hero } from './sections/Hero/Hero';
-import { SelectedWork } from './sections/Projects/SelectedWork';
 import { About } from './sections/About/About';
-import { SkillsAndProcess } from './sections/Skills/SkillsAndProcess';
+import { Skills } from './sections/Skills/Skills';
+import { FeaturedProjects } from './sections/Projects/FeaturedProjects';
+import { SelectedWork } from './sections/Projects/SelectedWork';
+import { Services } from './sections/Services/Services';
+import { CreativeProcess } from './sections/Process/CreativeProcess';
+import { Training } from './sections/Training/Training';
+import { CallToAction } from './sections/CTA/CallToAction';
 import { Contact } from './sections/Contact/Contact';
 
 // Types
@@ -24,57 +29,116 @@ import { BehanceProject } from './types';
 export function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [selectedProject, setSelectedProject] = useState<BehanceProject | null>(null);
+  const lastFocusedTriggerRef = useRef<HTMLElement | null>(null);
 
+  const handleSelectProject = (project: BehanceProject, triggerEl?: HTMLElement | null) => {
+    if (triggerEl) {
+      lastFocusedTriggerRef.current = triggerEl;
+    }
+    setSelectedProject(project);
+  };
+
+  const handleCloseModal = () => {
+    setSelectedProject(null);
+    setTimeout(() => {
+      lastFocusedTriggerRef.current?.focus();
+    }, 20);
+  };
+
+  // Active section scroll spy
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['home', 'work', 'about', 'services', 'contact'];
-      const scrollPosition = window.scrollY + 250;
+      const sections = [
+        { id: 'home', nav: 'home' },
+        { id: 'about', nav: 'about' },
+        { id: 'skills', nav: 'skills' },
+        { id: 'featured', nav: 'portfolio' },
+        { id: 'portfolio', nav: 'portfolio' },
+        { id: 'services', nav: 'services' },
+        { id: 'process', nav: 'services' },
+        { id: 'training', nav: 'services' },
+        { id: 'contact', nav: 'contact' },
+      ];
+      const scrollPosition = window.scrollY + 220;
 
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(section);
-            break;
-          }
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sections[i].id);
+        if (el && scrollPosition >= el.offsetTop) {
+          setActiveSection(sections[i].nav);
+          break;
         }
       }
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Scroll reveal IntersectionObserver
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
+        el.classList.add('is-visible');
+      });
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: '0px 0px -30px 0px',
+      }
+    );
+
+    const timer = setTimeout(() => {
+      document.querySelectorAll('.reveal-on-scroll:not(.is-visible)').forEach((el) => {
+        observer.observe(el);
+      });
+    }, 60);
+
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, []);
+
   return (
-    <div className="relative min-h-screen bg-ivory text-ink selection:bg-cobalt selection:text-white">
-      {/* Desktop Custom Cursor */}
-      <CustomCursor />
+    <div className="relative min-h-screen bg-evergreen text-ivory font-body overflow-x-hidden">
+      {/* ── Fixed Subtle Organic Background Layer (z-0 / z-1) ── */}
+      <AuroraBackground />
+      <DustCanvas />
 
-      {/* Floating Smart Navbar */}
-      <Navbar activeSection={activeSection} />
+      {/* ── Main Content & Glass Surfaces (z-10) ── */}
+      <div className="relative z-10">
+        <Navbar activeSection={activeSection} />
 
-      {/* Main Content Sections */}
-      <main>
-        <Hero />
-        <SelectedWork onSelectProject={(project) => setSelectedProject(project)} />
-        <About />
-        <SkillsAndProcess />
-        <Contact />
-      </main>
+        <main>
+          <Hero />
+          <About />
+          <Skills />
+          <FeaturedProjects onSelectProject={handleSelectProject} />
+          <SelectedWork onSelectProject={handleSelectProject} />
+          <Services />
+          <CreativeProcess />
+          <Training />
+          <CallToAction />
+          <Contact />
+        </main>
 
-      {/* Quiet, Elegant Footer */}
-      <Footer />
+        <Footer />
+      </div>
 
-      {/* Detailed Project View Modal */}
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
-
-      {/* Asset Guidance Notification */}
-      <ImageUploadNotice />
+      {/* ── Accessible Project Modal (z-50) ── */}
+      <ProjectModal project={selectedProject} onClose={handleCloseModal} />
     </div>
   );
 }

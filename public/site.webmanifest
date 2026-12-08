@@ -4,14 +4,14 @@
   "description": "Graphic Designer & Visual Creator from Comilla, Bangladesh.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#FAF8F4",
-  "theme_color": "#140408",
+  "background_color": "#FBF8F0",
+  "theme_color": "#18322E",
   "icons": [
     {
-      "src": "./favicon.svg",
+      "src": "./images/jm-logo.png",
       "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
