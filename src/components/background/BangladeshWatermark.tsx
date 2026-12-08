@@ -8,9 +8,9 @@ interface BangladeshWatermarkProps {
 }
 
 /**
- * BangladeshWatermark — Ultra-subtle (4–8% visual contrast) polarized-glass
- * geographical silhouette of Bangladesh embedded into dark evergreen nocturnal sections.
- * Feathered via radial CSS mask so boundaries blend seamlessly into negative space.
+ * BangladeshWatermark — A low-contrast modern Bangladesh silhouette with separate,
+ * abstract archival cartography impressions. Historical fragments are decorative;
+ * they do not assert or combine period-specific borders.
  */
 export const BangladeshWatermark: React.FC<BangladeshWatermarkProps> = ({
   variant = 'hero',
@@ -64,8 +64,8 @@ export const BangladeshWatermark: React.FC<BangladeshWatermarkProps> = ({
         ref={isHero ? parallaxRef : undefined}
         className={`absolute will-change-transform ${
           isHero
-            ? 'right-[-16%] sm:right-[-6%] md:right-[-1%] lg:right-[1%] top-[12%] md:top-[4%] w-[330px] sm:w-[430px] md:w-[540px] lg:w-[680px] xl:w-[740px]'
-            : 'right-[-14%] md:right-[-4%] top-[8%] w-[280px] md:w-[440px] lg:w-[540px]'
+            ? 'right-[-18%] sm:right-[-8%] md:right-[-2%] lg:right-[1%] top-[12%] md:top-[4%] w-[270px] sm:w-[360px] md:w-[440px] lg:w-[540px] xl:w-[600px]'
+            : 'right-[-16%] md:right-[-5%] top-[8%] w-[250px] md:w-[360px] lg:w-[420px]'
         }`}
         style={{
           maskImage:
@@ -76,7 +76,7 @@ export const BangladeshWatermark: React.FC<BangladeshWatermarkProps> = ({
       >
         <div
           className={`bangladesh-watermark-float ${
-            isHero ? 'opacity-50 md:opacity-80 lg:opacity-100' : 'opacity-35 md:opacity-55'
+            isHero ? 'opacity-30 md:opacity-40 lg:opacity-50' : 'opacity-25 md:opacity-35'
           }`}
         >
           <svg
@@ -94,12 +94,23 @@ export const BangladeshWatermark: React.FC<BangladeshWatermarkProps> = ({
                 x2="85%"
                 y2="100%"
               >
-                <stop offset="0%" stopColor="rgb(var(--brand-ivory))" stopOpacity="0.025" />
-                <stop offset="48%" stopColor="rgb(var(--brand-evergreen-light))" stopOpacity="0.11" />
-                <stop offset="100%" stopColor="rgb(var(--brand-gold))" stopOpacity="0.028" />
+                <stop offset="0%" stopColor="rgb(var(--brand-ivory))" stopOpacity="0.008" />
+                <stop offset="48%" stopColor="rgb(var(--brand-evergreen-light))" stopOpacity="0.028" />
+                <stop offset="100%" stopColor="rgb(var(--brand-gold))" stopOpacity="0.012" />
               </linearGradient>
 
-              {/* Delicate 4–8% gold-green hairline border */}
+              <radialGradient id={`history-haze-${uid}`} cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stopColor="rgb(var(--brand-gold))" stopOpacity="0.035" />
+                <stop offset="66%" stopColor="rgb(var(--brand-evergreen-light))" stopOpacity="0.018" />
+                <stop offset="100%" stopColor="rgb(var(--brand-evergreen))" stopOpacity="0" />
+              </radialGradient>
+
+              <pattern id={`archival-grain-${uid}`} width="16" height="16" patternUnits="userSpaceOnUse">
+                <path d="M0 8H16M8 0V16" stroke="rgb(var(--brand-ivory))" strokeOpacity="0.025" strokeWidth="0.35" />
+                <circle cx="8" cy="8" r="0.55" fill="rgb(var(--brand-gold))" fillOpacity="0.055" />
+              </pattern>
+
+              {/* Fine outline of the present-day country silhouette */}
               <linearGradient
                 id={`bgd-stroke-${uid}`}
                 x1="0%"
@@ -107,9 +118,9 @@ export const BangladeshWatermark: React.FC<BangladeshWatermarkProps> = ({
                 x2="100%"
                 y2="90%"
               >
-                <stop offset="0%" stopColor="rgb(var(--brand-gold))" stopOpacity="0.09" />
-                <stop offset="50%" stopColor="rgb(var(--brand-evergreen-muted))" stopOpacity="0.065" />
-                <stop offset="100%" stopColor="rgb(var(--brand-gold))" stopOpacity="0.08" />
+                <stop offset="0%" stopColor="rgb(var(--brand-gold))" stopOpacity="0.085" />
+                <stop offset="50%" stopColor="rgb(var(--brand-evergreen-muted))" stopOpacity="0.06" />
+                <stop offset="100%" stopColor="rgb(var(--brand-gold))" stopOpacity="0.075" />
               </linearGradient>
 
               {/* Slow polarized light reflection passing across the silhouette */}
@@ -141,7 +152,57 @@ export const BangladeshWatermark: React.FC<BangladeshWatermarkProps> = ({
               <clipPath id={`bgd-clip-${uid}`}>
                 <path d={BANGLADESH_ADM0_PATH} />
               </clipPath>
+
+              <clipPath id={`cartography-clip-${uid}`}>
+                <rect x="0" y="0" width="425" height="560" />
+              </clipPath>
             </defs>
+
+            {isHero && (
+              <g clipPath={`url(#cartography-clip-${uid})`} aria-hidden="true">
+                {/* A soft regional field suggests the Bengal delta without drawing a false border. */}
+                <ellipse
+                  className="historical-region-field"
+                  cx="212"
+                  cy="282"
+                  rx="196"
+                  ry="250"
+                  fill={`url(#history-haze-${uid})`}
+                />
+
+                {/* Low-contrast archival texture, kept independent from all geographic lines. */}
+                <rect x="0" y="0" width="425" height="560" fill={`url(#archival-grain-${uid})`} opacity="0.22" />
+
+                {/* Open contour fragments evoke successive map impressions; none represents a period boundary. */}
+                <g className="historical-cartography historical-cartography-ancient" fill="none" stroke="rgb(var(--brand-gold))" strokeOpacity="0.075" strokeWidth="0.8" strokeDasharray="2 5" strokeLinecap="round">
+                  <path d="M18 92C48 63 86 47 126 45C159 44 180 54 205 68" />
+                  <path d="M12 112C47 81 83 68 121 68C149 67 172 76 193 89" />
+                  <path d="M24 132C54 105 87 92 118 91C145 90 161 97 179 107" />
+                </g>
+
+                <g className="historical-cartography historical-cartography-sultanate" fill="none" stroke="rgb(var(--brand-evergreen-muted))" strokeOpacity="0.11" strokeWidth="0.9" strokeDasharray="3 7" strokeLinecap="round">
+                  <path d="M252 34C291 43 331 61 363 89C382 105 395 124 404 145" />
+                  <path d="M247 54C285 63 318 79 346 104C366 122 379 141 386 160" />
+                  <path d="M238 73C270 83 298 98 322 119C340 136 352 152 359 169" />
+                </g>
+
+                <g className="historical-cartography historical-cartography-mughal" fill="none" stroke="rgb(var(--brand-gold))" strokeOpacity="0.06" strokeWidth="0.75" strokeDasharray="1 6" strokeLinecap="round">
+                  <path d="M19 374C40 344 63 325 90 312" />
+                  <path d="M24 397C47 367 70 349 98 336" />
+                  <path d="M34 419C56 393 78 376 106 365" />
+                  <path d="M302 461C329 444 352 421 373 392" />
+                  <path d="M315 478C341 459 363 438 383 412" />
+                </g>
+
+                {/* Decorative delta-inspired river lines, not traced hydrography or data. */}
+                <g className="delta-river-impression" fill="none" stroke="rgb(var(--brand-ivory))" strokeOpacity="0.085" strokeWidth="0.8" strokeLinecap="round">
+                  <path d="M174 248C184 279 166 301 174 331C181 358 198 378 190 405C185 425 166 445 145 461" />
+                  <path d="M220 236C213 268 227 290 216 320C204 350 211 376 230 401C244 419 258 438 261 462" />
+                  <path d="M267 244C249 271 256 298 264 323C273 349 291 366 309 383C323 398 328 414 333 432" />
+                  <path d="M190 352C169 360 151 373 135 392M230 401C211 414 195 429 184 447M309 383C291 393 278 410 269 428" />
+                </g>
+              </g>
+            )}
 
             {/* Very faint diffused ambient rim refraction (static blur filter) */}
             {isHero && (
@@ -149,7 +210,7 @@ export const BangladeshWatermark: React.FC<BangladeshWatermarkProps> = ({
                 d={BANGLADESH_ADM0_PATH}
                 fill="none"
                 stroke="rgb(var(--brand-gold))"
-                strokeOpacity="0.055"
+                strokeOpacity="0.06"
                 strokeWidth="3"
                 strokeLinejoin="round"
                 filter={`url(#bgd-diffused-edge-${uid})`}
@@ -161,8 +222,21 @@ export const BangladeshWatermark: React.FC<BangladeshWatermarkProps> = ({
               d={BANGLADESH_ADM0_PATH}
               fill={`url(#bgd-fill-${uid})`}
               stroke={`url(#bgd-stroke-${uid})`}
-              strokeWidth="0.85"
+              strokeWidth="0.9"
               strokeLinejoin="round"
+            />
+
+            {/* A single slow glint identifies the modern outline without pulsing or morphing it. */}
+            <path
+              d={BANGLADESH_ADM0_PATH}
+              pathLength="1000"
+              fill="none"
+              stroke="rgb(var(--brand-gold))"
+              strokeOpacity="0.11"
+              strokeWidth="1"
+              strokeDasharray="14 986"
+              strokeLinecap="round"
+              className="bangladesh-outline-glint"
             />
 
             {/* Nearly invisible slow polarized light sweep inside clipped map */}
