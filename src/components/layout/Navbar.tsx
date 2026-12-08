@@ -80,7 +80,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
 
             {/* Desktop Navigation */}
             <nav
-              className="hidden md:flex items-center gap-1"
+              className="hidden lg:flex items-center gap-1"
               aria-label="Main Navigation"
             >
               {NAV_ITEMS.map((item) => {
@@ -120,7 +120,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                   e.preventDefault();
                   handleNavClick('#contact');
                 }}
-                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full btn-glass-dark text-xs font-heading font-medium tracking-wide cursor-pointer"
+                className="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-full btn-glass-dark text-xs font-heading font-medium tracking-wide cursor-pointer"
               >
                 <span>Let&apos;s Work Together</span>
                 <ArrowUpRight size={14} strokeWidth={1.75} className="text-gold" />
@@ -130,7 +130,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                 ref={toggleBtnRef}
                 type="button"
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
-                className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-evergreen-deep border border-gold/35 text-ivory hover:border-gold transition-colors cursor-pointer"
+                className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-evergreen-deep border border-gold/35 text-ivory hover:border-gold transition-colors cursor-pointer"
                 aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-nav-drawer"
@@ -152,7 +152,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
         role="dialog"
         aria-modal="true"
         aria-label="Mobile Navigation"
-        className={`fixed inset-0 z-50 md:hidden transition-opacity duration-250 ${
+        className={`fixed inset-0 z-50 lg:hidden transition-opacity duration-250 ${
           mobileMenuOpen
             ? 'opacity-100 pointer-events-auto'
             : 'opacity-0 pointer-events-none'
