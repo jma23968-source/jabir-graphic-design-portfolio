@@ -104,7 +104,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                 <span className="font-heading font-bold text-xs sm:text-sm tracking-tight text-ivory block leading-none whitespace-nowrap">
                   {DESIGNER.fullName}
                 </span>
-                <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.16em] text-gold block mt-1 whitespace-nowrap">
+                <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.16em] text-gold block mt-1 whitespace-nowrap">
                   {DESIGNER.role}
                 </span>
               </div>
@@ -125,7 +125,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                     key={item.href}
                     onClick={() => handleNavClick(item.href)}
                     aria-current={isActive ? 'location' : undefined}
-                    className={`relative min-h-[44px] px-3.5 py-2 text-xs font-medium rounded-full transition-colors duration-200 cursor-pointer ${
+                    className={`relative px-3.5 py-2 text-xs font-medium rounded-full transition-colors duration-200 cursor-pointer ${
                       isActive
                         ? 'text-ivory'
                         : 'text-ivory/75 hover:text-ivory'
@@ -210,7 +210,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                   <span className="font-heading font-semibold text-xs text-ivory block">
                     {DESIGNER.displayName}
                   </span>
-                  <span className="text-[11px] font-mono text-gold block">
+                  <span className="text-[10px] font-mono text-gold block">
                     {DESIGNER.role}
                   </span>
                 </div>
@@ -266,7 +266,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
               <span>Let&apos;s Work Together</span>
               <ArrowUpRight size={15} strokeWidth={1.75} />
             </a>
-            <p className="text-xs font-mono text-ivory/65 text-center">
+            <p className="text-[11px] font-mono text-ivory/65 text-center">
               {DESIGNER.location}
             </p>
           </div>
