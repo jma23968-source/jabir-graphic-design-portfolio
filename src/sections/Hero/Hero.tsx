@@ -167,7 +167,7 @@ export const Hero: React.FC = () => {
                         {DESIGNER.fullName}
                       </span>
                       <span className="flex items-center gap-1 text-[11px] text-ivory/78 mt-0.5">
-                        <MapPin size={11} strokeWidth={1.75} className="text-gold shrink-0" />
+                        <MapPin size={11} strokeWidth={1.75} className="text-gold shrink-0 translate-y-[2px]" />
                         <span className="truncate">{DESIGNER.location}</span>
                       </span>
                     </div>
