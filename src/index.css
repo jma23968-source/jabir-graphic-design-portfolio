@@ -418,6 +418,63 @@
   animation: outline-glint 78s linear infinite;
 }
 
+/* Original transparent heritage panorama, kept separate from the modern map. */
+.history-panorama-frame {
+  width: min(100vw, 1900px);
+}
+
+.history-panorama-watermark {
+  opacity: 0.08;
+  filter: saturate(0.62) contrast(0.9) brightness(0.9);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.3) 20%,
+    #000 36%,
+    #000 78%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.3) 20%,
+    #000 36%,
+    #000 78%,
+    transparent 100%
+  );
+  transform-origin: center bottom;
+  animation: heritage-panorama-drift 62s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes heritage-panorama-drift {
+  0%, 100% { opacity: 0.075; transform: translate3d(-2px, 2px, 0) scale(1); }
+  50%      { opacity: 0.105; transform: translate3d(3px, -1px, 0) scale(1.003); }
+}
+
+@keyframes heritage-panorama-tablet {
+  0%, 100% { opacity: 0.055; transform: translate3d(-1px, 1px, 0) scale(1); }
+  50%      { opacity: 0.082; transform: translate3d(2px, 0, 0) scale(1.002); }
+}
+
+@keyframes heritage-panorama-mobile {
+  0%, 100% { opacity: 0.04; transform: translate3d(-1px, 1px, 0); }
+  50%      { opacity: 0.06; transform: translate3d(1px, 0, 0); }
+}
+
+@media (max-width: 1023px) {
+  .history-panorama-watermark {
+    animation-name: heritage-panorama-tablet;
+  }
+}
+
+@media (max-width: 767px) {
+  .history-panorama-watermark {
+    animation-name: heritage-panorama-mobile;
+    animation-duration: 76s;
+  }
+}
+
 @keyframes night-map-haze {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
   50%      { transform: translate3d(1.2vw, -0.7vh, 0) scale(1.015); }
@@ -461,7 +518,8 @@
   .organic-shape,
   .night-ambient-drift,
   .bangladesh-watermark-float,
-  .bangladesh-sheen-sweep {
+  .bangladesh-sheen-sweep,
+  .history-panorama-watermark {
     animation: none !important;
   }
   .historical-region-field,
