@@ -3,7 +3,6 @@ import { ArrowDown, MapPin } from 'lucide-react';
 import { DESIGNER } from '../../data/siteData';
 import { useTilt3D } from '../../hooks/useTilt3D';
 import { BrandMonogram } from '../../components/common/BrandMonogram';
-import { BangladeshHistoryPanorama } from '../../components/background/BangladeshHistoryPanorama';
 import { HeroToolOrbit } from './HeroToolOrbit';
 
 export const Hero: React.FC = () => {
@@ -51,7 +50,6 @@ export const Hero: React.FC = () => {
         </p>
       </div>
 
-      <BangladeshHistoryPanorama />
       <div className="hero-stage-glow" aria-hidden="true" />
 
       <div className="hero-content-shell">

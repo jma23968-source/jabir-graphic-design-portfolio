@@ -365,35 +365,6 @@
   50%      { opacity: 0.45; transform: scale(0.85); }
 }
 
-/* Transparent heritage illustration used as a restrained, responsive watermark. */
-.history-panorama-frame {
-  width: min(100vw, 1900px);
-}
-
-.history-panorama-watermark {
-  opacity: 0.16;
-  filter: saturate(0.92) contrast(0.94) brightness(0.96);
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(0, 0, 0, 0.3) 20%,
-    #000 36%,
-    #000 78%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(0, 0, 0, 0.3) 20%,
-    #000 36%,
-    #000 78%,
-    transparent 100%
-  );
-  transform-origin: center bottom;
-  animation: heritage-panorama-drift 62s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
 /* ── JM Cinematic Hero ── */
 .hero-cinematic {
   min-height: 100svh;
@@ -1164,42 +1135,9 @@
   .hero-tool-chip { animation: none !important; transition: none !important; }
 }
 
-@keyframes heritage-panorama-drift {
-  0%, 100% { opacity: 0.14; transform: translate3d(-2px, 2px, 0) scale(1); }
-  50%      { opacity: 0.18; transform: translate3d(3px, -1px, 0) scale(1.003); }
-}
-
-@keyframes heritage-panorama-tablet {
-  0%, 100% { opacity: 0.12; transform: translate3d(-1px, 1px, 0) scale(1); }
-  50%      { opacity: 0.16; transform: translate3d(2px, 0, 0) scale(1.002); }
-}
-
-@keyframes heritage-panorama-mobile {
-  0%, 100% { opacity: 0.10; transform: translate3d(-1px, 1px, 0); }
-  50%      { opacity: 0.14; transform: translate3d(1px, 0, 0); }
-}
-
-@media (max-width: 1023px) {
-  .history-panorama-watermark {
-    animation-name: heritage-panorama-tablet;
-  }
-}
-
-@media (max-width: 767px) {
-  .history-panorama-frame {
-    width: min(100vw, 1900px);
-  }
-
-  .history-panorama-watermark {
-    animation-name: heritage-panorama-mobile;
-    animation-duration: 76s;
-  }
-}
-
 /* ── Reduced Motion ── */
 @media (prefers-reduced-motion: reduce) {
-  .organic-shape,
-  .history-panorama-watermark {
+  .organic-shape {
     animation: none !important;
   }
   .reveal-on-scroll {
