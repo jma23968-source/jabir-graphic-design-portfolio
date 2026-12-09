@@ -91,7 +91,7 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({
                   }`}
                 >
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-evergreen text-ivory font-mono text-[11px] uppercase tracking-wider">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-evergreen text-ivory font-mono text-xs uppercase tracking-wider">
                       <Sparkles size={12} strokeWidth={1.75} className="text-gold" />
                       <span>Featured · {project.workType}</span>
                     </span>
@@ -130,7 +130,7 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({
                     <button
                       type="button"
                       onClick={(e) => onSelectProject(project, e.currentTarget)}
-                      className="min-h-[42px] px-5 py-2.5 rounded-full btn-evergreen-primary text-xs font-heading font-semibold uppercase tracking-wider cursor-pointer"
+                      className="min-h-[44px] px-5 py-2.5 rounded-full btn-evergreen-primary text-xs font-heading font-semibold uppercase tracking-wider cursor-pointer"
                     >
                       Inspect Artwork
                     </button>

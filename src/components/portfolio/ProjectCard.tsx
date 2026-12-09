@@ -54,7 +54,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 onLoad={() => setImageLoaded(true)}
                 loading={isPriority ? 'eager' : 'lazy'}
                 decoding="async"
-                className={`w-full h-full object-cover object-center transition-transform duration-400 ease-out group-hover:scale-[1.03] ${
+                className={`w-full h-full object-cover object-center transition-transform duration-400 ease-out group-hover:scale-[1.03] group-focus-visible:scale-[1.03] ${
                   imageLoaded ? 'opacity-100' : 'opacity-0'
                 }`}
               />
@@ -68,10 +68,10 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between text-left">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-evergreen-muted">
+              <span className="font-mono text-xs uppercase tracking-[0.14em] text-evergreen-muted">
                 {project.number} · {project.category}
               </span>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono tracking-wide bg-evergreen/8 text-evergreen border border-evergreen/15">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono tracking-wide bg-evergreen/8 text-evergreen border border-evergreen/15">
                 {project.workType}
               </span>
             </div>

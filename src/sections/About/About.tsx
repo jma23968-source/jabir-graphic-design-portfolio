@@ -103,7 +103,7 @@ export const About: React.FC = () => {
                   {item.icon}
                 </div>
                 <div className="min-w-0">
-                  <span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-evergreen-muted">
+                  <span className="block font-mono text-xs uppercase tracking-[0.14em] text-evergreen-muted">
                     {item.label}
                   </span>
                   <p className="font-heading font-semibold text-base text-evergreen mt-1">

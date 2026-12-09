@@ -1,11 +1,12 @@
 import React from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { CTA_DATA } from '../../data/siteData';
+import { getPreferredScrollBehavior } from '../../utils/motion';
 
 export const CallToAction: React.FC = () => {
   const scrollTo = (id: string) => {
     const el = document.querySelector(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    if (el) el.scrollIntoView({ behavior: getPreferredScrollBehavior(), block: 'start' });
   };
 
   return (

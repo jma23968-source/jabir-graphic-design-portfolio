@@ -10,10 +10,10 @@ export const ProjectArtworkFallback: React.FC<ProjectArtworkFallbackProps> = ({ 
   return (
     <div className="w-full h-full min-h-[240px] p-6 sm:p-8 flex flex-col justify-between bg-ivory-soft text-left">
       <div className="flex items-center justify-between gap-2">
-        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-gold-readable">
+        <span className="font-mono text-xs uppercase tracking-[0.14em] text-gold-readable">
           {project.categoryLabel}
         </span>
-        <span className="font-mono text-[11px] text-evergreen-muted">
+        <span className="font-mono text-xs text-evergreen-muted">
           #{project.number}
         </span>
       </div>
@@ -30,7 +30,7 @@ export const ProjectArtworkFallback: React.FC<ProjectArtworkFallbackProps> = ({ 
         </p>
       </div>
 
-      <div className="flex items-center justify-between text-[11px] font-mono text-evergreen-muted pt-3 border-t border-evergreen/12">
+      <div className="flex items-center justify-between text-xs font-mono text-evergreen-muted pt-3 border-t border-evergreen/12">
         <span>{project.workType}</span>
         <span>Preview asset unavailable</span>
       </div>

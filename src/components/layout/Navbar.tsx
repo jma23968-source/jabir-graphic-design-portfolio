@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { NAV_ITEMS, DESIGNER } from '../../data/siteData';
 import { BrandMonogram } from '../common/BrandMonogram';
+import { getPreferredScrollBehavior } from '../../utils/motion';
 
 interface NavbarProps {
   activeSection: string;
@@ -12,6 +13,19 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+
+  const closeMobileMenu = () => {
+    setMobileMenuOpen(false);
+    toggleBtnRef.current?.focus();
+  };
+
+  useEffect(() => {
+    const drawer = drawerRef.current;
+    if (!drawer) return;
+    if (mobileMenuOpen) drawer.removeAttribute('inert');
+    else drawer.setAttribute('inert', '');
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 24);
@@ -22,27 +36,45 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     closeBtnRef.current?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setMobileMenuOpen(false);
-        toggleBtnRef.current?.focus();
+        closeMobileMenu();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const focusable = drawerRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusable?.length) {
+        e.preventDefault();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [mobileMenuOpen]);
 
   const handleNavClick = (href: string) => {
-    setMobileMenuOpen(false);
+    if (mobileMenuOpen) closeMobileMenu();
     const target = document.querySelector(href);
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
+      target.scrollIntoView({ behavior: getPreferredScrollBehavior(), block: 'start' });
     }
   };
 
@@ -72,7 +104,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                 <span className="font-heading font-bold text-xs sm:text-sm tracking-tight text-ivory block leading-none whitespace-nowrap">
                   {DESIGNER.fullName}
                 </span>
-                <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.16em] text-gold block mt-1 whitespace-nowrap">
+                <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.16em] text-gold block mt-1 whitespace-nowrap">
                   {DESIGNER.role}
                 </span>
               </div>
@@ -92,8 +124,8 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                     type="button"
                     key={item.href}
                     onClick={() => handleNavClick(item.href)}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`relative px-3.5 py-2 text-xs font-medium rounded-full transition-colors duration-200 cursor-pointer ${
+                    aria-current={isActive ? 'location' : undefined}
+                    className={`relative min-h-[44px] px-3.5 py-2 text-xs font-medium rounded-full transition-colors duration-200 cursor-pointer ${
                       isActive
                         ? 'text-ivory'
                         : 'text-ivory/75 hover:text-ivory'
@@ -149,8 +181,10 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
       {/* Mobile Evergreen Glass Drawer */}
       <div
         id="mobile-nav-drawer"
+        ref={drawerRef}
         role="dialog"
         aria-modal="true"
+        aria-hidden={!mobileMenuOpen}
         aria-label="Mobile Navigation"
         className={`fixed inset-0 z-50 lg:hidden transition-opacity duration-250 ${
           mobileMenuOpen
@@ -160,7 +194,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
       >
         <div
           className="absolute inset-0 bg-evergreen-deep/75 backdrop-blur-sm"
-          onClick={() => setMobileMenuOpen(false)}
+          onClick={closeMobileMenu}
         />
 
         <div
@@ -176,7 +210,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                   <span className="font-heading font-semibold text-xs text-ivory block">
                     {DESIGNER.displayName}
                   </span>
-                  <span className="text-[10px] font-mono text-gold block">
+                  <span className="text-[11px] font-mono text-gold block">
                     {DESIGNER.role}
                   </span>
                 </div>
@@ -185,7 +219,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
               <button
                 ref={closeBtnRef}
                 type="button"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={closeMobileMenu}
                 className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-evergreen-deep border border-ivory/16 text-ivory hover:border-gold cursor-pointer"
                 aria-label="Close navigation menu"
               >
@@ -203,6 +237,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                     type="button"
                     key={item.href}
                     onClick={() => handleNavClick(item.href)}
+                    aria-current={isActive ? 'location' : undefined}
                     className={`w-full min-h-[44px] text-left px-4 py-3 rounded-xl font-heading text-sm transition-all duration-150 cursor-pointer flex items-center justify-between ${
                       isActive
                         ? 'bg-ivory/10 text-ivory border border-gold/50'
@@ -231,7 +266,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
               <span>Let&apos;s Work Together</span>
               <ArrowUpRight size={15} strokeWidth={1.75} />
             </a>
-            <p className="text-[11px] font-mono text-ivory/65 text-center">
+            <p className="text-xs font-mono text-ivory/65 text-center">
               {DESIGNER.location}
             </p>
           </div>

@@ -10,6 +10,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { SERVICES_DATA } from '../../data/siteData';
+import { getPreferredScrollBehavior } from '../../utils/motion';
 
 export const Services: React.FC = () => {
   const getServiceIcon = (iconName: string) => {
@@ -35,7 +36,7 @@ export const Services: React.FC = () => {
 
   const scrollToContact = () => {
     const el = document.querySelector('#contact');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    if (el) el.scrollIntoView({ behavior: getPreferredScrollBehavior(), block: 'start' });
   };
 
   return (
@@ -99,7 +100,7 @@ export const Services: React.FC = () => {
                 <button
                   type="button"
                   onClick={scrollToContact}
-                  className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-ivory/80 group-hover:text-gold transition-colors cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 px-2 text-xs font-mono font-medium text-ivory/80 group-hover:text-gold transition-colors cursor-pointer"
                 >
                   <span>Inquire</span>
                   <ArrowRight

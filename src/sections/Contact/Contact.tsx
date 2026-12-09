@@ -19,6 +19,7 @@ export const Contact: React.FC = () => {
   const [email, setEmail] = useState('');
   const [projectType, setProjectType] = useState('Logo Design');
   const [message, setMessage] = useState('');
+  const [invalidFields, setInvalidFields] = useState<string[]>([]);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -45,19 +46,21 @@ export const Contact: React.FC = () => {
     const safeType = sanitizeHeaderInput(projectType, 100);
     const safeMessage = sanitizeMessageBody(message, 2500);
 
-    if (!safeName) {
-      setErrorStatus('Please enter your full name.');
-      return;
-    }
-
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(safeEmail)) {
-      setErrorStatus('Please provide a valid email address.');
-      return;
-    }
-
-    if (!safeMessage) {
-      setErrorStatus('Please enter your project details or message.');
+    const nextInvalidFields = [
+      ...(!safeName ? ['full-name'] : []),
+      ...(!emailRegex.test(safeEmail) ? ['email-address'] : []),
+      ...(!safeMessage ? ['message'] : []),
+    ];
+    setInvalidFields(nextInvalidFields);
+    if (nextInvalidFields.length) {
+      const validationMessages = [
+        ...(!safeName ? ['Please enter your full name.'] : []),
+        ...(!emailRegex.test(safeEmail) ? ['Please provide a valid email address.'] : []),
+        ...(!safeMessage ? ['Please enter your project details or message.'] : []),
+      ];
+      setErrorStatus(validationMessages.join(' '));
+      document.getElementById(nextInvalidFields[0])?.focus();
       return;
     }
 
@@ -140,7 +143,7 @@ export const Contact: React.FC = () => {
                     <Mail size={18} strokeWidth={1.75} />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-gold block">
+                    <span className="text-xs font-mono uppercase tracking-wider text-gold block">
                       Email
                     </span>
                     <a
@@ -155,7 +158,7 @@ export const Contact: React.FC = () => {
                 <button
                   type="button"
                   onClick={copyEmail}
-                  className="px-3 py-1.5 rounded-full bg-evergreen-deep border border-ivory/16 text-xs text-ivory/85 hover:border-gold transition-colors flex items-center gap-1.5 cursor-pointer shrink-0"
+                  className="min-h-[44px] px-3 py-2 rounded-full bg-evergreen-deep border border-ivory/16 text-xs text-ivory/85 hover:border-gold transition-colors flex items-center gap-1.5 cursor-pointer shrink-0"
                   aria-label="Copy email address"
                 >
                   {copied ? (
@@ -178,7 +181,7 @@ export const Contact: React.FC = () => {
                   <Phone size={18} strokeWidth={1.75} />
                 </div>
                 <div>
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-gold block">
+                  <span className="text-xs font-mono uppercase tracking-wider text-gold block">
                     Phone
                   </span>
                   <a
@@ -199,7 +202,7 @@ export const Contact: React.FC = () => {
                   <MapPin size={18} strokeWidth={1.75} />
                 </div>
                 <div>
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-gold block">
+                  <span className="text-xs font-mono uppercase tracking-wider text-gold block">
                     Location
                   </span>
                   <p className="font-medium text-sm text-ivory mt-0.5">
@@ -211,7 +214,7 @@ export const Contact: React.FC = () => {
 
             {/* Verified Profiles */}
             <div className="space-y-3">
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-gold block">
+              <span className="font-mono text-xs uppercase tracking-[0.16em] text-gold block">
                 Profiles
               </span>
               <div className="flex flex-wrap gap-2.5 text-xs">
@@ -225,7 +228,7 @@ export const Contact: React.FC = () => {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-2 rounded-full btn-glass-dark inline-flex items-center gap-1.5"
+                    className="min-h-[44px] px-4 py-2 rounded-full btn-glass-dark inline-flex items-center gap-1.5"
                   >
                     <span>{social.label}</span>
                     <ExternalLink size={12} strokeWidth={1.75} className="text-gold" />
@@ -270,13 +273,13 @@ export const Contact: React.FC = () => {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+              <form onSubmit={handleSubmit} className="space-y-5" noValidate aria-busy={isSubmitting}>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Full Name */}
                   <div>
                     <label
                       htmlFor="full-name"
-                      className="block font-mono text-[11px] uppercase tracking-wider text-ivory/88 mb-1.5"
+                      className="block font-mono text-xs uppercase tracking-wider text-ivory/88 mb-1.5"
                     >
                       Full Name *
                     </label>
@@ -287,7 +290,13 @@ export const Contact: React.FC = () => {
                       required
                       maxLength={100}
                       value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
+                      aria-invalid={invalidFields.includes('full-name')}
+                      aria-describedby={invalidFields.includes('full-name') && errorStatus ? 'contact-form-error' : undefined}
+                      onChange={(e) => {
+                        setFullName(e.target.value);
+                        setInvalidFields([]);
+                        setErrorStatus(null);
+                      }}
                       placeholder="Your name"
                       className="w-full px-4 py-3 rounded-xl cv-input text-sm"
                     />
@@ -297,7 +306,7 @@ export const Contact: React.FC = () => {
                   <div>
                     <label
                       htmlFor="email-address"
-                      className="block font-mono text-[11px] uppercase tracking-wider text-ivory/88 mb-1.5"
+                      className="block font-mono text-xs uppercase tracking-wider text-ivory/88 mb-1.5"
                     >
                       Email Address *
                     </label>
@@ -308,7 +317,13 @@ export const Contact: React.FC = () => {
                       required
                       maxLength={120}
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
+                      aria-invalid={invalidFields.includes('email-address')}
+                      aria-describedby={invalidFields.includes('email-address') && errorStatus ? 'contact-form-error' : undefined}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        setInvalidFields([]);
+                        setErrorStatus(null);
+                      }}
                       placeholder="you@example.com"
                       className="w-full px-4 py-3 rounded-xl cv-input text-sm"
                     />
@@ -319,7 +334,7 @@ export const Contact: React.FC = () => {
                 <div>
                   <label
                     htmlFor="project-type"
-                    className="block font-mono text-[11px] uppercase tracking-wider text-ivory/88 mb-1.5"
+                    className="block font-mono text-xs uppercase tracking-wider text-ivory/88 mb-1.5"
                   >
                     Project Type
                   </label>
@@ -344,7 +359,7 @@ export const Contact: React.FC = () => {
                 <div>
                   <label
                     htmlFor="message"
-                    className="block font-mono text-[11px] uppercase tracking-wider text-ivory/88 mb-1.5"
+                    className="block font-mono text-xs uppercase tracking-wider text-ivory/88 mb-1.5"
                   >
                     Message *
                   </label>
@@ -355,15 +370,22 @@ export const Contact: React.FC = () => {
                     rows={4}
                     maxLength={2500}
                     value={message}
-                    onChange={(e) => setMessage(e.target.value)}
+                    aria-invalid={invalidFields.includes('message')}
+                    aria-describedby={invalidFields.includes('message') && errorStatus ? 'contact-form-error' : undefined}
+                    onChange={(e) => {
+                      setMessage(e.target.value);
+                      setInvalidFields([]);
+                      setErrorStatus(null);
+                    }}
                     placeholder="Describe your project idea, timeline, or design goals..."
-                    className="w-full px-4 py-3 rounded-xl cv-input text-sm resize-none"
+                    className="w-full min-h-[150px] px-4 py-3 rounded-xl cv-input text-sm resize-y"
                   />
                 </div>
 
                 {/* Error Feedback */}
                 {errorStatus && (
                   <div
+                    id="contact-form-error"
                     role="alert"
                     className="p-3.5 rounded-xl bg-evergreen-deep border border-gold text-xs text-ivory flex items-center gap-2.5"
                   >

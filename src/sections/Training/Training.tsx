@@ -54,7 +54,7 @@ export const Training: React.FC = () => {
                 <GraduationCap size={20} strokeWidth={1.75} />
               </div>
               <div>
-                <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-gold block">
+                <span className="font-mono text-xs uppercase tracking-[0.15em] text-gold block">
                   Formal Training
                 </span>
                 <h3 className="font-heading font-bold text-xl text-ivory mt-0.5">
@@ -104,7 +104,7 @@ export const Training: React.FC = () => {
                 <Compass size={18} strokeWidth={1.75} />
               </div>
               <div>
-                <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-gold block">
+                <span className="font-mono text-xs uppercase tracking-[0.15em] text-gold block">
                   Design Explorations
                 </span>
                 <h3 className="font-heading font-semibold text-xl text-ivory">
