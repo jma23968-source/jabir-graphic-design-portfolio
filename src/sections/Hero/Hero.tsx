@@ -60,7 +60,7 @@ export const Hero: React.FC = () => {
               <span>{DESIGNER.eyebrow}</span>
             </div>
 
-            <p className="hero-section-index">01 <span>/</span> THE DESIGNER</p>
+            <p className="hero-section-index">00 <span>/</span> THE DESIGNER</p>
 
             <h1 id="hero-title" className="hero-title">
               Designing Visuals That{' '}

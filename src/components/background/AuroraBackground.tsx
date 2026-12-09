@@ -8,7 +8,7 @@ import React from 'react';
 export const AuroraBackground: React.FC = () => {
   return (
     <div
-      className="fixed inset-0 z-0 overflow-hidden pointer-events-none"
+      className="aurora-background fixed inset-0 z-0 overflow-hidden pointer-events-none"
       style={{
         background:
           'linear-gradient(180deg, rgb(var(--brand-evergreen-night)) 0%, rgb(var(--brand-evergreen)) 50%, rgb(var(--brand-evergreen-deep)) 100%)',
