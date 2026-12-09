@@ -2,16 +2,15 @@ import React from 'react';
 import { ArrowUp, ExternalLink } from 'lucide-react';
 import { DESIGNER, NAV_ITEMS } from '../../data/siteData';
 import { BrandMonogram } from '../common/BrandMonogram';
-import { getPreferredScrollBehavior } from '../../utils/motion';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: getPreferredScrollBehavior() });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleNavClick = (href: string) => {
     const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: getPreferredScrollBehavior(), block: 'start' });
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -26,7 +25,7 @@ export const Footer: React.FC = () => {
                 <p className="font-heading font-bold text-sm text-ivory tracking-tight">
                   {DESIGNER.fullName}
                 </p>
-                <p className="text-xs font-mono uppercase tracking-[0.16em] text-gold mt-0.5">
+                <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-gold mt-0.5">
                   {DESIGNER.role}
                 </p>
               </div>
@@ -43,7 +42,7 @@ export const Footer: React.FC = () => {
 
           {/* Quick Links */}
           <div className="md:col-span-3 space-y-3">
-            <p className="text-xs font-mono font-semibold uppercase tracking-[0.16em] text-gold">
+            <p className="text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-gold">
               Quick Links
             </p>
             <ul className="space-y-2.5 text-sm">
@@ -52,7 +51,7 @@ export const Footer: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleNavClick(item.href)}
-                    className="inline-flex min-h-[40px] items-center text-ivory/75 hover:text-gold transition-colors duration-150 cursor-pointer"
+                    className="text-ivory/75 hover:text-gold transition-colors duration-150 cursor-pointer"
                   >
                     {item.label}
                   </button>
@@ -63,7 +62,7 @@ export const Footer: React.FC = () => {
 
           {/* Social Links */}
           <div className="md:col-span-3 space-y-3">
-            <p className="text-xs font-mono font-semibold uppercase tracking-[0.16em] text-gold">
+            <p className="text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-gold">
               Social Links
             </p>
             <ul className="space-y-2.5 text-sm">
@@ -95,7 +94,7 @@ export const Footer: React.FC = () => {
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex min-h-[44px] items-center gap-2 px-3.5 py-2 rounded-full btn-glass-dark text-ivory transition-all duration-200 cursor-pointer"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full btn-glass-dark text-ivory transition-all duration-200 cursor-pointer"
             aria-label="Back to top"
           >
             <span>Back to Top</span>

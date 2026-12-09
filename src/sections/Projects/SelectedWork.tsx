@@ -62,7 +62,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onSelectProject }) =
         {/* Category Filter Tabs */}
         <div
           className="flex flex-wrap items-center gap-2 pb-2 reveal-on-scroll"
-          role="group"
+          role="tablist"
           aria-label="Portfolio project categories"
         >
           <div className="flex items-center gap-1.5 text-xs font-mono text-evergreen-muted mr-2 shrink-0">
@@ -77,10 +77,11 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onSelectProject }) =
             return (
               <button
                 type="button"
-                aria-pressed={isSelected}
+                role="tab"
+                aria-selected={isSelected}
                 key={category}
                 onClick={() => setActiveCategory(category)}
-                className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-medium transition-all duration-200 ease-out shrink-0 flex items-center gap-1.5 cursor-pointer border ${
+                className={`min-h-[38px] px-4 py-2 rounded-full text-xs font-medium transition-all duration-200 ease-out shrink-0 flex items-center gap-1.5 cursor-pointer border ${
                   isSelected
                     ? 'bg-evergreen text-ivory border-evergreen shadow-evergreen-sm'
                     : 'bg-ivory text-evergreen-muted hover:text-evergreen border-evergreen/15 hover:border-gold'
@@ -88,7 +89,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onSelectProject }) =
               >
                 <span>{category}</span>
                 <span
-                  className={`font-mono text-[11px] ${
+                  className={`font-mono text-[10px] ${
                     isSelected ? 'text-gold' : 'text-evergreen-muted/70'
                   }`}
                 >

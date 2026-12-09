@@ -120,7 +120,7 @@ export const Skills: React.FC = () => {
                       {software.name}
                     </h3>
                     <span
-                      className={`font-mono text-xs px-2.5 py-1 rounded-full border ${
+                      className={`font-mono text-[11px] px-2.5 py-1 rounded-full border ${
                         isAdvanced
                           ? 'bg-gold/15 text-gold border-gold/50'
                           : 'bg-ivory/6 text-ivory/85 border-ivory/18'
@@ -153,7 +153,7 @@ export const Skills: React.FC = () => {
                   {getGroupIcon(group.iconName)}
                 </div>
                 <div>
-                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-gold block">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-gold block">
                     {group.groupName}
                   </span>
                   <h3 className="font-heading font-semibold text-lg text-ivory mt-0.5">

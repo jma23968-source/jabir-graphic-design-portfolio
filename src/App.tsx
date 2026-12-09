@@ -47,9 +47,7 @@ export function App() {
 
   // Active section scroll spy
   useEffect(() => {
-    let frame = 0;
-    const updateActiveSection = () => {
-      frame = 0;
+    const handleScroll = () => {
       const sections = [
         { id: 'home', nav: 'home' },
         { id: 'about', nav: 'about' },
@@ -72,29 +70,14 @@ export function App() {
       }
     };
 
-    const handleScroll = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(updateActiveSection);
-    };
-
-    updateActiveSection();
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      if (frame) window.cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', handleScroll);
-    };
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   // Scroll reveal IntersectionObserver
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
-        el.classList.add('is-visible');
-      });
-      return;
-    }
-
-    if (!('IntersectionObserver' in window)) {
       document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
         el.classList.add('is-visible');
       });
