@@ -724,7 +724,6 @@
 .hero-visual-footnote {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
   color: rgb(var(--brand-ivory) / 0.56);
   font: 500 8px/1.4 'JetBrains Mono', monospace;
@@ -734,6 +733,7 @@
 .hero-visual-labels {
   position: relative;
   z-index: 3;
+  justify-content: flex-start;
   padding-inline: 0.6rem;
   margin-bottom: 0.5rem;
 }
@@ -1058,12 +1058,12 @@
   .hero-visual-labels { margin-bottom: 0.15rem; font-size: 7px; }
 
   .hero-portrait-stage {
-    min-height: clamp(210px, 62vw, 265px);
+    min-height: clamp(190px, 59vw, 245px);
   }
 
   .hero-portrait-wrap,
   .hero-portrait-depth-plate {
-    width: min(44%, 190px);
+    width: min(52%, 185px);
   }
 
   .hero-portrait-depth-plate { height: 88%; }
@@ -1115,7 +1115,7 @@
   .hero-action { min-height: 44px; padding: 0.68rem 0.95rem; font-size: 8px; }
   .hero-scroll-cue { display: none; }
 
-  .hero-environment-caption { top: 13%; right: 0.8rem; font-size: 7px; letter-spacing: 0.16em; }
+  .hero-environment-caption { display: none; }
   .hero-environment-type { bottom: 8%; font-size: 18vw; -webkit-text-stroke-width: 0.65px; }
   .hero-corridor-plane { top: 9%; bottom: 13%; width: 40%; opacity: 0.36; }
   .hero-corridor-floor { inset: 62% -18% -20%; background-size: 100% 58px, 84px 100%; opacity: 0.24; }
@@ -1124,9 +1124,17 @@
 }
 
 @media (max-width: 360px) {
-  .hero-cinematic { padding-inline: 0.85rem; }
+  .hero-cinematic { padding: 5rem 0.85rem 2rem; }
+  .hero-portrait-stage { min-height: 198px; }
+  .hero-portrait-wrap,
+  .hero-portrait-depth-plate { width: min(52%, 175px); }
+  .hero-title { font-size: 2rem; }
   .hero-identity-name { font-size: 8px; }
   .hero-action { padding-inline: 0.75rem; }
+  .hero-identity-lockup { margin-top: 0.6rem; padding-block: 0.6rem; }
+  .hero-description { margin-top: 0.65rem; }
+  .hero-experience { margin-top: 0.5rem; }
+  .hero-actions { margin-top: 0.8rem; }
 }
 
 @media (max-height: 700px) and (min-width: 768px) {
@@ -1135,6 +1143,18 @@
   .hero-portrait-stage { min-height: min(500px, 68vh); }
   .hero-portrait-wrap,
   .hero-portrait-depth-plate { width: min(58%, 340px); }
+}
+
+@media (max-height: 520px) and (min-width: 768px) {
+  .hero-cinematic { padding-top: 5.5rem; padding-bottom: 1.25rem; }
+  .hero-layout { min-height: 0; }
+  .hero-visual-rail { padding-top: 0; }
+  .hero-portrait-stage { min-height: min(300px, 75vh); }
+  .hero-portrait-wrap,
+  .hero-portrait-depth-plate { width: min(50%, 215px); }
+  .hero-title { font-size: clamp(2.25rem, 4vw, 3.25rem); }
+  .hero-scroll-cue { display: none; }
+  .hero-tool-chip:nth-child(n + 4) { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
