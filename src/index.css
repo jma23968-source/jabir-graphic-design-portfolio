@@ -405,8 +405,8 @@
 }
 
 @keyframes heritage-panorama-mobile {
-  0%, 100% { opacity: 0.11; transform: translate3d(-1px, 1px, 0); }
-  50%      { opacity: 0.15; transform: translate3d(1px, 0, 0); }
+  0%, 100% { opacity: 0.16; transform: translate3d(-1px, 1px, 0); }
+  50%      { opacity: 0.20; transform: translate3d(1px, 0, 0); }
 }
 
 @media (max-width: 1023px) {
