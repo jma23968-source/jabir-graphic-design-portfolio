@@ -12,7 +12,6 @@ import {
 } from 'lucide-react';
 import { DESIGNER, CONTACT_DATA } from '../../data/siteData';
 import { sanitizeHeaderInput, sanitizeMessageBody } from '../../utils/security';
-import { BangladeshWatermark } from '../../components/background/BangladeshWatermark';
 
 export const Contact: React.FC = () => {
   const [copied, setCopied] = useState(false);
@@ -111,7 +110,6 @@ export const Contact: React.FC = () => {
       className="relative bg-evergreen/96 text-ivory py-20 md:py-28 px-6 md:px-12 border-t border-gold/22 text-left overflow-hidden"
       aria-labelledby="contact-heading"
     >
-      <BangladeshWatermark variant="ambient" />
       <div className="max-w-7xl mx-auto space-y-14 relative z-10">
         {/* Section Header */}
         <div className="max-w-2xl reveal-on-scroll">

@@ -13,7 +13,6 @@ import {
   SOFTWARE_PROFICIENCY,
 } from '../../data/siteData';
 import { SkillGroup } from '../../types';
-import { BangladeshWatermark } from '../../components/background/BangladeshWatermark';
 
 export const Skills: React.FC = () => {
   const getGroupIcon = (iconName: SkillGroup['iconName']) => {
@@ -52,7 +51,6 @@ export const Skills: React.FC = () => {
       className="relative bg-evergreen/94 text-ivory py-20 md:py-28 px-6 md:px-12 border-t border-gold/20 text-left overflow-hidden"
       aria-labelledby="skills-heading"
     >
-      <BangladeshWatermark variant="ambient" />
       <div className="max-w-7xl mx-auto space-y-14 relative z-10">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal-on-scroll">

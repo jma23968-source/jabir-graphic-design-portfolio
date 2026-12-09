@@ -1,7 +1,6 @@
 import React from 'react';
 import { GraduationCap, BookOpen, Compass, FileBadge } from 'lucide-react';
 import { TRAINING_DATA, DESIGNER } from '../../data/siteData';
-import { BangladeshWatermark } from '../../components/background/BangladeshWatermark';
 
 export const Training: React.FC = () => {
   const explorationTypes = [
@@ -28,7 +27,6 @@ export const Training: React.FC = () => {
       className="relative bg-evergreen/94 text-ivory py-20 md:py-28 px-6 md:px-12 border-t border-gold/20 text-left overflow-hidden"
       aria-labelledby="training-heading"
     >
-      <BangladeshWatermark variant="ambient" />
       <div className="max-w-7xl mx-auto space-y-14 relative z-10">
         {/* Section Header */}
         <div className="max-w-2xl reveal-on-scroll">

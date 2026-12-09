@@ -10,7 +10,6 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { SERVICES_DATA } from '../../data/siteData';
-import { BangladeshWatermark } from '../../components/background/BangladeshWatermark';
 
 export const Services: React.FC = () => {
   const getServiceIcon = (iconName: string) => {
@@ -45,7 +44,6 @@ export const Services: React.FC = () => {
       className="relative bg-evergreen/94 text-ivory py-20 md:py-28 px-6 md:px-12 border-t border-gold/20 text-left overflow-hidden"
       aria-labelledby="services-heading"
     >
-      <BangladeshWatermark variant="ambient" />
       <div className="max-w-7xl mx-auto space-y-12 relative z-10">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal-on-scroll">

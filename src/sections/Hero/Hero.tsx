@@ -4,7 +4,6 @@ import { DESIGNER } from '../../data/siteData';
 import { useTilt3D } from '../../hooks/useTilt3D';
 import { BrandMonogram } from '../../components/common/BrandMonogram';
 import { BangladeshHistoryPanorama } from '../../components/background/BangladeshHistoryPanorama';
-import { BangladeshWatermark } from '../../components/background/BangladeshWatermark';
 
 export const Hero: React.FC = () => {
   const tiltRef = useTilt3D<HTMLDivElement>(6);
@@ -45,11 +44,8 @@ export const Hero: React.FC = () => {
       className="relative bg-evergreen/88 text-ivory pt-32 pb-20 md:pt-44 md:pb-32 px-6 md:px-12 overflow-hidden"
       aria-label="Hero Overview"
     >
-      {/* Original heritage artwork is the lowest layer; the map outline remains separate. */}
+      {/* Color-tuned heritage illustration, displayed as a soft responsive watermark. */}
       <BangladeshHistoryPanorama />
-
-      {/* Polarized-glass Bangladesh geographical silhouette watermark */}
-      <BangladeshWatermark />
 
       {/* Subtle Architectural Gold Hairline Accent */}
       <div

@@ -8,7 +8,7 @@ export const BangladeshHistoryPanorama: React.FC = () => (
   >
     <div className="history-panorama-frame absolute left-1/2 bottom-0 max-w-none -translate-x-1/2">
       <img
-        src="./images/bangladesh-history-panorama.png"
+        src="./images/bangladesh-history-panorama-watermark.png"
         alt=""
         aria-hidden="true"
         draggable={false}
