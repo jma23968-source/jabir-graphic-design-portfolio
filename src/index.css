@@ -34,6 +34,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background-color: rgb(var(--brand-evergreen));
@@ -50,6 +51,11 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Sora', sans-serif;
     letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   /* Custom CV-themed scrollbars */
@@ -101,7 +107,7 @@
       rgb(var(--brand-evergreen-deep) / 0.35) 52%,
       transparent 75%
     );
-    animation: organic-drift-1 26s ease-in-out infinite;
+    animation: organic-drift-1 38s ease-in-out infinite;
   }
 
   .organic-shape-ivory-mist {
@@ -111,7 +117,7 @@
       rgb(var(--brand-gold) / 0.03) 45%,
       transparent 72%
     );
-    animation: organic-drift-2 32s ease-in-out infinite;
+    animation: organic-drift-2 46s ease-in-out infinite;
   }
 
   .organic-shape-soft-light {
@@ -121,7 +127,7 @@
       rgb(var(--brand-gold) / 0.05) 45%,
       transparent 72%
     );
-    animation: organic-drift-2 30s ease-in-out infinite;
+    animation: organic-drift-2 44s ease-in-out infinite;
   }
 
   /* ── Frosted Glass Surfaces (Evergreen & Ivory) ── */
@@ -265,6 +271,8 @@
 
   /* ── Contact Form Inputs (Dark Evergreen Surface + Warm Ivory Inputs) ── */
   .cv-input {
+    width: 100%;
+    min-height: 48px;
     background-color: rgb(var(--brand-ivory));
     color: rgb(var(--brand-evergreen));
     border: 1.5px solid rgb(var(--brand-ivory) / 0.4);
@@ -278,6 +286,16 @@
     background-color: rgb(var(--brand-ivory));
     border-color: rgb(var(--brand-gold));
     box-shadow: 0 0 0 3px rgb(var(--brand-gold) / 0.28);
+  }
+
+  .cv-input[aria-invalid="true"] {
+    border-color: rgb(var(--brand-gold));
+    box-shadow: 0 0 0 2px rgb(var(--brand-gold) / 0.18);
+  }
+
+  #contact textarea.cv-input {
+    min-height: 168px;
+    resize: vertical;
   }
 
   /* ── Scroll Reveal ── */
@@ -349,6 +367,66 @@
   }
 }
 
+/* Slow ambient light currents add movement without changing the approved layout. */
+.aurora-background {
+  isolation: isolate;
+}
+
+.aurora-background::before,
+.aurora-background::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.aurora-background::before {
+  inset: -14%;
+  background:
+    radial-gradient(ellipse at 24% 38%, rgb(var(--brand-evergreen-light) / 0.32), transparent 50%),
+    radial-gradient(ellipse at 74% 64%, rgb(var(--brand-gold) / 0.055), transparent 40%);
+  opacity: 0.72;
+  transform: translate3d(-1%, 0, 0) scale(1);
+  animation: aurora-current 48s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.aurora-background::after {
+  background: linear-gradient(
+    112deg,
+    transparent 18%,
+    rgb(var(--brand-ivory) / 0.018) 44%,
+    rgb(var(--brand-gold) / 0.035) 51%,
+    transparent 70%
+  );
+  opacity: 0.5;
+  transform: translate3d(-7%, 0, 0);
+  animation: aurora-sheen 64s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero-portrait-stage {
+  position: relative;
+}
+
+.hero-portrait-aura {
+  position: absolute;
+  z-index: 0;
+  inset: -9%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(var(--brand-gold) / 0.11) 0%,
+    rgb(var(--brand-evergreen-light) / 0.25) 38%,
+    transparent 72%
+  );
+  filter: blur(10px);
+  opacity: 0.72;
+  pointer-events: none;
+  animation: portrait-aura 34s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
 /* ── Global Keyframes ── */
 @keyframes organic-drift-1 {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
@@ -358,6 +436,21 @@
 @keyframes organic-drift-2 {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
   50%      { transform: translate3d(-3vw, 2vh, 0) scale(1.04); }
+}
+
+@keyframes aurora-current {
+  0% { transform: translate3d(-1.5%, 0, 0) scale(1); }
+  100% { transform: translate3d(1.5%, -0.8%, 0) scale(1.035); }
+}
+
+@keyframes aurora-sheen {
+  0% { transform: translate3d(-8%, 0, 0); opacity: 0.32; }
+  100% { transform: translate3d(8%, 0, 0); opacity: 0.58; }
+}
+
+@keyframes portrait-aura {
+  0% { transform: scale(0.98); opacity: 0.58; }
+  100% { transform: scale(1.035); opacity: 0.8; }
 }
 
 @keyframes pulse-dot {
@@ -371,8 +464,8 @@
 }
 
 .history-panorama-watermark {
-  opacity: 0.18;
-  filter: saturate(0.92) contrast(0.94) brightness(0.96);
+  opacity: 0.17;
+  filter: saturate(0.7) contrast(0.96) brightness(0.92) sepia(0.06);
   mask-image: linear-gradient(
     to bottom,
     transparent 0%,
@@ -395,18 +488,18 @@
 }
 
 @keyframes heritage-panorama-drift {
-  0%, 100% { opacity: 0.17; transform: translate3d(-2px, 2px, 0) scale(1); }
-  50%      { opacity: 0.22; transform: translate3d(3px, -1px, 0) scale(1.003); }
+  0%, 100% { opacity: 0.15; transform: translate3d(-2px, 1px, 0) scale(1); }
+  50%      { opacity: 0.19; transform: translate3d(2px, -1px, 0) scale(1.002); }
 }
 
 @keyframes heritage-panorama-tablet {
-  0%, 100% { opacity: 0.14; transform: translate3d(-1px, 1px, 0) scale(1); }
-  50%      { opacity: 0.18; transform: translate3d(2px, 0, 0) scale(1.002); }
+  0%, 100% { opacity: 0.12; transform: translate3d(-1px, 1px, 0) scale(1); }
+  50%      { opacity: 0.16; transform: translate3d(1px, 0, 0) scale(1.001); }
 }
 
 @keyframes heritage-panorama-mobile {
-  0%, 100% { opacity: 0.16; transform: translate3d(-1px, 1px, 0); }
-  50%      { opacity: 0.20; transform: translate3d(1px, 0, 0); }
+  0%, 100% { opacity: 0.10; transform: translate3d(-1px, 1px, 0); }
+  50%      { opacity: 0.14; transform: translate3d(1px, 0, 0); }
 }
 
 @media (max-width: 1023px) {
@@ -417,21 +510,25 @@
 
 @media (max-width: 767px) {
   .history-panorama-frame {
-    width: min(112vw, 1900px);
+    width: min(100vw, 1900px);
   }
 
   .history-panorama-watermark {
     animation-name: heritage-panorama-mobile;
-    animation-duration: 76s;
+    animation-duration: 82s;
   }
 }
 
 /* ── Reduced Motion ── */
 @media (prefers-reduced-motion: reduce) {
   .organic-shape,
-  .history-panorama-watermark {
+  .history-panorama-watermark,
+  .aurora-background::before,
+  .aurora-background::after,
+  .hero-portrait-aura {
     animation: none !important;
   }
+  .hero-portrait-aura { opacity: 0.68; transform: none; }
   .reveal-on-scroll {
     opacity: 1 !important;
     transform: none !important;

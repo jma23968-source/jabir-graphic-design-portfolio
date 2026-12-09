@@ -21,7 +21,7 @@ export default {
         heading: ['Sora', 'sans-serif'],
         display: ['Sora', 'sans-serif'],
         body:    ['Inter', 'sans-serif'],
-        mono:    ['"JetBrains Mono"', 'monospace'],
+        mono:    ['"IBM Plex Mono"', 'monospace'],
       },
       boxShadow: {
         'evergreen-sm': '0 4px 16px rgb(var(--brand-evergreen-deep) / 0.08)',

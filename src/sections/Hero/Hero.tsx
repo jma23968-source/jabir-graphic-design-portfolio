@@ -4,6 +4,7 @@ import { DESIGNER } from '../../data/siteData';
 import { useTilt3D } from '../../hooks/useTilt3D';
 import { BrandMonogram } from '../../components/common/BrandMonogram';
 import { BangladeshHistoryPanorama } from '../../components/background/BangladeshHistoryPanorama';
+import { getPreferredScrollBehavior } from '../../utils/motion';
 
 export const Hero: React.FC = () => {
   const tiltRef = useTilt3D<HTMLDivElement>(6);
@@ -35,7 +36,7 @@ export const Hero: React.FC = () => {
 
   const scrollTo = (id: string) => {
     const el = document.querySelector(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    if (el) el.scrollIntoView({ behavior: getPreferredScrollBehavior(), block: 'start' });
   };
 
   return (
@@ -61,7 +62,7 @@ export const Hero: React.FC = () => {
             <div className="reveal-on-scroll is-visible inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-evergreen-card w-fit mb-7">
               <span
                 className="w-2 h-2 rounded-full bg-gold"
-                style={{ animation: 'pulse-dot 2.4s ease-in-out infinite' }}
+                style={{ animation: 'pulse-dot 3.8s ease-in-out infinite' }}
               />
               <span className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-ivory/90">
                 {DESIGNER.eyebrow}
@@ -69,7 +70,7 @@ export const Hero: React.FC = () => {
             </div>
 
             {/* Oversized Editorial Headline (Warm Ivory + Gold Accent Highlight) */}
-            <h1 className="reveal-on-scroll is-visible font-heading font-bold text-4xl sm:text-5xl md:text-6xl lg:text-[60px] tracking-tight leading-[1.08] mb-6 text-ivory">
+            <h1 className="reveal-on-scroll is-visible font-heading font-bold text-4xl sm:text-5xl md:text-[clamp(44px,5.1vw,52px)] lg:text-[clamp(48px,4vw,60px)] tracking-tight leading-[1.08] mb-6 text-ivory">
               Designing Visuals That{' '}
               <span className="text-gold">Make Ideas Stand Out.</span>
             </h1>
@@ -134,16 +135,17 @@ export const Hero: React.FC = () => {
             className="lg:col-span-5 flex justify-center lg:justify-end items-center reveal-on-scroll is-visible"
             data-delay="200"
           >
-            <div ref={tiltRef} className="tilt-3d-wrapper relative w-full max-w-[380px]">
+            <div ref={tiltRef} className="tilt-3d-wrapper hero-portrait-stage relative w-full max-w-[380px]">
+              <div className="hero-portrait-aura" aria-hidden="true" />
               {/* Parallax Gold-Bordered Depth Frame */}
               <div
                 ref={parallaxFrameRef}
                 aria-hidden="true"
-                className="hidden sm:block absolute -inset-3 translate-x-3 translate-y-3 rounded-3xl border border-gold/30 bg-evergreen-deep/60 pointer-events-none will-change-transform"
+                className="hidden sm:block absolute -inset-3 z-[1] translate-x-3 translate-y-3 rounded-3xl border border-gold/30 bg-evergreen-deep/60 pointer-events-none will-change-transform"
               />
 
               {/* Main Specimen Frame */}
-              <div className="tilt-3d-card relative rounded-2xl overflow-hidden glass-evergreen p-2.5 border border-ivory/16">
+              <div className="tilt-3d-card relative z-[2] rounded-2xl overflow-hidden glass-evergreen p-2.5 border border-ivory/16">
                 <div className="specular-glare rounded-2xl" />
 
                 {/* Sharp Unblurred Authentic Portrait */}
@@ -154,6 +156,7 @@ export const Hero: React.FC = () => {
                     className="w-full h-full object-cover object-top"
                     loading="eager"
                     decoding="async"
+                    fetchPriority="high"
                   />
 
                   <div className="absolute top-3.5 right-3.5 rounded-lg bg-evergreen/85 backdrop-blur-sm px-2 py-1">
