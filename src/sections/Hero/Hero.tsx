@@ -152,8 +152,8 @@ export const Hero: React.FC = () => {
                 <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-evergreen-deep">
                   <img
                     src="./images/jabir-portrait.jpg"
-                    alt="JABIR MAHMUD KAWSAR — Graphic Designer"
-                    className="w-full h-full object-cover object-top"
+                    alt="Black-and-white portrait of Jabir Mahmud Kawsar wearing sunglasses and a dark hoodie"
+                    className="w-full h-full object-contain object-center"
                     loading="eager"
                     decoding="async"
                     fetchPriority="high"
