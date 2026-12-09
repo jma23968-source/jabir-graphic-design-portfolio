@@ -93,21 +93,13 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
             <button
               type="button"
               onClick={() => handleNavClick('#home')}
-              className="flex items-center gap-2.5 sm:gap-3.5 group cursor-pointer text-left shrink-0"
+              className="inline-flex items-center group cursor-pointer shrink-0"
               aria-label="Go to Home section"
             >
               <BrandMonogram
                 size="md"
                 className="transition-transform duration-200 group-hover:scale-[1.03]"
               />
-              <div className="min-w-0">
-                <span className="font-heading font-bold text-xs sm:text-sm tracking-tight text-ivory block leading-none whitespace-nowrap">
-                  {DESIGNER.fullName}
-                </span>
-                <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.16em] text-gold block mt-1 whitespace-nowrap">
-                  {DESIGNER.role}
-                </span>
-              </div>
             </button>
 
             {/* Desktop Navigation */}
@@ -204,17 +196,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
         >
           <div>
             <div className="flex items-center justify-between pb-5 border-b border-ivory/12">
-              <div className="flex items-center gap-2.5">
-                <BrandMonogram size="sm" />
-                <div>
-                  <span className="font-heading font-semibold text-xs text-ivory block">
-                    {DESIGNER.displayName}
-                  </span>
-                  <span className="text-[10px] font-mono text-gold block">
-                    {DESIGNER.role}
-                  </span>
-                </div>
-              </div>
+              <BrandMonogram size="md" />
 
               <button
                 ref={closeBtnRef}

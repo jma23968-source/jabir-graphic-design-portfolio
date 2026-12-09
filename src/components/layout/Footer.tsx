@@ -20,17 +20,7 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-ivory/12">
           {/* Brand Column */}
           <div className="md:col-span-6 space-y-4">
-            <div className="flex items-center gap-3">
-              <BrandMonogram size="lg" />
-              <div>
-                <p className="font-heading font-bold text-sm text-ivory tracking-tight">
-                  {DESIGNER.fullName}
-                </p>
-                <p className="text-xs font-mono uppercase tracking-[0.16em] text-gold mt-0.5">
-                  {DESIGNER.role}
-                </p>
-              </div>
-            </div>
+            <BrandMonogram size="lg" />
 
             <p className="font-heading text-lg sm:text-xl font-medium text-ivory tracking-tight">
               &ldquo;{DESIGNER.tagline}&rdquo;
