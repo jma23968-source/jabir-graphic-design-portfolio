@@ -10,7 +10,7 @@ export const siteConfig = {
   brand: 'JM',
   brandTitle: 'JM — JABIR MAHMUD KAWSAR',
   logoPath: './images/jm-logo-display.png',
-  logoAlt: 'JM Official Logo',
+  logoAlt: 'Original blue-and-white JM monogram logo for Jabir Mahmud Kawsar',
   role: 'Graphic Designer',
   positioning: 'Developing Graphic Designer focused on modern visual communication.',
   location: 'Comilla, Bangladesh',

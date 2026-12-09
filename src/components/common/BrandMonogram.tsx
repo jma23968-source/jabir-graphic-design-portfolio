@@ -7,9 +7,8 @@ interface BrandMonogramProps {
 }
 
 /**
- * BrandMonogram — Renders the official uploaded JM PNG logo directly without
- * decorative borders, white boxes, or recoloring. Tightly trimmed of empty
- * transparent margins while preserving 100% of original artwork and aspect ratio.
+ * Renders the user's original JM logo from its tightly cropped display copy,
+ * preserving the original colors, artwork, and aspect ratio.
  */
 export const BrandMonogram: React.FC<BrandMonogramProps> = ({
   size = 'md',
@@ -19,8 +18,8 @@ export const BrandMonogram: React.FC<BrandMonogramProps> = ({
     size === 'sm'
       ? 'h-9 sm:h-10'
       : size === 'lg'
-      ? 'h-14 sm:h-16'
-      : 'h-10 sm:h-12';
+      ? 'h-16 sm:h-20'
+      : 'h-11 sm:h-14';
 
   return (
     <div
@@ -29,15 +28,9 @@ export const BrandMonogram: React.FC<BrandMonogramProps> = ({
       <img
         src={siteConfig.logoPath}
         alt={siteConfig.logoAlt}
-        className="brand-monogram-image h-full w-auto object-contain block select-none"
+        className="h-full w-auto object-contain block select-none"
+        draggable={false}
         decoding="async"
-      />
-      <span
-        aria-hidden="true"
-        className="brand-monogram-tint absolute inset-0"
-        style={{
-          '--brand-monogram-mask': `url("${siteConfig.logoPath}")`,
-        } as React.CSSProperties}
       />
     </div>
   );

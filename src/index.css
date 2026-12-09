@@ -312,22 +312,6 @@
   .reveal-on-scroll[data-delay="200"] { transition-delay: 0.16s; }
   .reveal-on-scroll[data-delay="300"] { transition-delay: 0.24s; }
 
-  .brand-monogram-tint {
-    background-color: rgb(var(--brand-ivory));
-    mask-image: var(--brand-monogram-mask);
-    mask-position: center;
-    mask-repeat: no-repeat;
-    mask-size: contain;
-    -webkit-mask-image: var(--brand-monogram-mask);
-    -webkit-mask-position: center;
-    -webkit-mask-repeat: no-repeat;
-    -webkit-mask-size: contain;
-  }
-
-  .brand-monogram-image {
-    opacity: 0;
-  }
-
   /* ── Subtle 3D Tilt Wrapper (Desktop Hero & Featured) ── */
   .tilt-3d-wrapper {
     perspective: 1000px;
@@ -353,17 +337,6 @@
   }
   .tilt-3d-card:hover .specular-glare {
     opacity: 1;
-  }
-}
-
-@supports not ((mask-image: url("")) or (-webkit-mask-image: url(""))) {
-  .brand-monogram-tint {
-    display: none;
-  }
-
-  .brand-monogram-image {
-    opacity: 1;
-    filter: grayscale(1) brightness(0) invert(0.98);
   }
 }
 
