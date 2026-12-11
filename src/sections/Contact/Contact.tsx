@@ -113,127 +113,128 @@ export const Contact: React.FC = () => {
       className="relative bg-evergreen/96 text-ivory py-20 md:py-28 px-6 md:px-12 border-t border-gold/22 text-left overflow-hidden"
       aria-labelledby="contact-heading"
     >
-      <div className="max-w-7xl mx-auto space-y-14 relative z-10">
-        {/* Section Header */}
-        <div className="max-w-2xl reveal-on-scroll">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-gold mb-3 flex items-center gap-2.5">
-            <span className="w-5 h-px bg-gold" />
-            <span>08 / Contact</span>
-          </p>
-          <h2
-            id="contact-heading"
-            className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-ivory tracking-tight"
-          >
-            {CONTACT_DATA.headline}
-          </h2>
-          <p className="font-body text-base text-ivory/78 mt-3">
-            {CONTACT_DATA.supportingText}
-          </p>
-        </div>
-
+      <div className="max-w-7xl mx-auto relative z-10">
         {/* 2-Column Contact Grid */}
         <div className="grid min-w-0 grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-14">
-          {/* Left Column: Direct Channels (5 cols) */}
-          <div className="min-w-0 space-y-8 reveal-on-scroll lg:col-span-5">
-            <div className="divide-y divide-ivory/12 border-y border-ivory/12">
-              {/* Email */}
-              <div className="py-5 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="w-10 h-10 rounded-xl icon-glass-dark flex items-center justify-center shrink-0">
-                    <Mail size={18} strokeWidth={1.75} />
+          {/* Left Column: Section Intro and Direct Channels (5 cols) */}
+          <div className="min-w-0 space-y-14 lg:col-span-5">
+            <div className="max-w-2xl reveal-on-scroll">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-gold mb-3 flex items-center gap-2.5">
+                <span className="w-5 h-px bg-gold" />
+                <span>08 / Contact</span>
+              </p>
+              <h2
+                id="contact-heading"
+                className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-ivory tracking-tight"
+              >
+                {CONTACT_DATA.headline}
+              </h2>
+              <p className="font-body text-base text-ivory/78 mt-3">
+                {CONTACT_DATA.supportingText}
+              </p>
+            </div>
+
+            <div className="min-w-0 space-y-8 reveal-on-scroll">
+              <div className="divide-y divide-ivory/12 border-y border-ivory/12">
+                {/* Email */}
+                <div className="py-5 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="w-10 h-10 rounded-xl icon-glass-dark flex items-center justify-center shrink-0">
+                      <Mail size={18} strokeWidth={1.75} />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-xs font-mono uppercase tracking-wider text-gold block">
+                        Email
+                      </span>
+                      <a
+                        href={`mailto:${DESIGNER.email}`}
+                        className="font-medium text-sm text-ivory hover:text-gold transition-colors truncate block mt-0.5"
+                      >
+                        {DESIGNER.email}
+                      </a>
+                    </div>
                   </div>
-                  <div className="min-w-0">
+
+                  <button
+                    type="button"
+                    onClick={copyEmail}
+                    className="min-h-[44px] px-3 py-2 rounded-full bg-evergreen-deep border border-ivory/16 text-xs text-ivory/85 hover:border-gold transition-colors flex items-center gap-1.5 cursor-pointer shrink-0"
+                    aria-label="Copy email address"
+                  >
+                    {copied ? (
+                      <>
+                        <Check size={12} strokeWidth={1.75} className="text-gold" />
+                        <span className="text-gold">Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={12} strokeWidth={1.75} />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {/* Phone */}
+                <div className="py-5 flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-xl icon-glass-dark flex items-center justify-center shrink-0">
+                    <Phone size={18} strokeWidth={1.75} />
+                  </div>
+                  <div>
                     <span className="text-xs font-mono uppercase tracking-wider text-gold block">
-                      Email
+                      Phone
                     </span>
                     <a
-                      href={`mailto:${DESIGNER.email}`}
-                      className="font-medium text-sm text-ivory hover:text-gold transition-colors truncate block mt-0.5"
+                      href={DESIGNER.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-sm text-ivory hover:text-gold transition-colors mt-0.5 inline-flex items-center gap-1.5"
                     >
-                      {DESIGNER.email}
+                      <span>{DESIGNER.phone}</span>
+                      <ExternalLink size={12} strokeWidth={1.75} className="text-gold" />
                     </a>
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={copyEmail}
-                  className="min-h-[44px] px-3 py-2 rounded-full bg-evergreen-deep border border-ivory/16 text-xs text-ivory/85 hover:border-gold transition-colors flex items-center gap-1.5 cursor-pointer shrink-0"
-                  aria-label="Copy email address"
-                >
-                  {copied ? (
-                    <>
-                      <Check size={12} strokeWidth={1.75} className="text-gold" />
-                      <span className="text-gold">Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy size={12} strokeWidth={1.75} />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              {/* Phone */}
-              <div className="py-5 flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl icon-glass-dark flex items-center justify-center shrink-0">
-                  <Phone size={18} strokeWidth={1.75} />
-                </div>
-                <div>
-                  <span className="text-xs font-mono uppercase tracking-wider text-gold block">
-                    Phone
-                  </span>
-                  <a
-                    href={DESIGNER.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-sm text-ivory hover:text-gold transition-colors mt-0.5 inline-flex items-center gap-1.5"
-                  >
-                    <span>{DESIGNER.phone}</span>
-                    <ExternalLink size={12} strokeWidth={1.75} className="text-gold" />
-                  </a>
+                {/* Location */}
+                <div className="py-5 flex items-start gap-3.5">
+                  <div className="w-10 h-10 rounded-xl icon-glass-dark flex items-center justify-center shrink-0">
+                    <MapPin size={18} strokeWidth={1.75} />
+                  </div>
+                  <div>
+                    <span className="text-xs font-mono uppercase tracking-wider text-gold block">
+                      Location
+                    </span>
+                    <p className="font-medium text-sm text-ivory mt-0.5">
+                      {DESIGNER.location}
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              {/* Location */}
-              <div className="py-5 flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl icon-glass-dark flex items-center justify-center shrink-0">
-                  <MapPin size={18} strokeWidth={1.75} />
+              {/* Verified Profiles */}
+              <div className="space-y-3">
+                <span className="font-mono text-xs uppercase tracking-[0.16em] text-gold block">
+                  Profiles
+                </span>
+                <div className="flex flex-wrap gap-2.5 text-xs">
+                  {[
+                    { label: 'Behance', href: DESIGNER.behance },
+                    { label: 'LinkedIn', href: DESIGNER.linkedin },
+                    { label: 'Facebook', href: DESIGNER.facebook },
+                  ].map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-h-[44px] px-4 py-2 rounded-full btn-glass-dark inline-flex items-center gap-1.5"
+                    >
+                      <span>{social.label}</span>
+                      <ExternalLink size={12} strokeWidth={1.75} className="text-gold" />
+                    </a>
+                  ))}
                 </div>
-                <div>
-                  <span className="text-xs font-mono uppercase tracking-wider text-gold block">
-                    Location
-                  </span>
-                  <p className="font-medium text-sm text-ivory mt-0.5">
-                    {DESIGNER.location}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Verified Profiles */}
-            <div className="space-y-3">
-              <span className="font-mono text-xs uppercase tracking-[0.16em] text-gold block">
-                Profiles
-              </span>
-              <div className="flex flex-wrap gap-2.5 text-xs">
-                {[
-                  { label: 'Behance', href: DESIGNER.behance },
-                  { label: 'LinkedIn', href: DESIGNER.linkedin },
-                  { label: 'Facebook', href: DESIGNER.facebook },
-                ].map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="min-h-[44px] px-4 py-2 rounded-full btn-glass-dark inline-flex items-center gap-1.5"
-                  >
-                    <span>{social.label}</span>
-                    <ExternalLink size={12} strokeWidth={1.75} className="text-gold" />
-                  </a>
-                ))}
               </div>
             </div>
           </div>
