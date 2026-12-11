@@ -109,16 +109,26 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                     </span>
                   </div>
                 )}
-                <img
-                  src={project.coverImage}
-                  alt={`${project.title} — Full Preview`}
-                  onError={() => setImageError(true)}
-                  onLoad={() => setImageLoaded(true)}
-                  decoding="async"
-                  className={`w-full h-auto max-h-[540px] object-contain rounded-lg transition-opacity duration-200 ease-out ${
-                    imageLoaded ? 'opacity-100' : 'opacity-0'
-                  }`}
-                />
+                <picture className="block w-full">
+                  {project.coverImageSrcSet && (
+                    <source
+                      type="image/webp"
+                      srcSet={project.coverImageSrcSet}
+                      sizes="(min-width: 1280px) 1120px, 92vw"
+                    />
+                  )}
+                  <img
+                    src={project.coverImage}
+                    alt={`${project.title} — Full Preview`}
+                    onError={() => setImageError(true)}
+                    onLoad={() => setImageLoaded(true)}
+                    decoding="async"
+                    sizes="(min-width: 1280px) 1120px, 92vw"
+                    className={`w-full h-auto max-h-[540px] object-contain rounded-lg transition-opacity duration-200 ease-out ${
+                      imageLoaded ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  />
+                </picture>
               </div>
             ) : (
               <ProjectArtworkFallback project={project} />

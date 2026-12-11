@@ -21,6 +21,7 @@ export interface BehanceProject {
   workType: ProjectWorkType;
   behanceUrl: string;
   coverImage?: string;
+  coverImageSrcSet?: string;
   description: string;
   tools: string[];
   featured: boolean;

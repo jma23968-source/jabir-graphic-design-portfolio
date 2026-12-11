@@ -68,13 +68,23 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({
                   >
                     <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-ivory-soft">
                       {project.coverImage ? (
-                        <img
-                          src={project.coverImage}
-                          alt={`${project.title} — Featured Graphic Design`}
-                          loading={idx === 0 ? 'eager' : 'lazy'}
-                          decoding="async"
-                          className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                        />
+                        <picture className="block h-full w-full">
+                          {project.coverImageSrcSet && (
+                            <source
+                              type="image/webp"
+                              srcSet={project.coverImageSrcSet}
+                              sizes="(min-width: 1280px) calc((min(80rem, 100vw - 6rem) + 3rem) * 7 / 12 - 3rem), (min-width: 1024px) calc((100vw - 6rem + 3rem) * 7 / 12 - 3rem), calc(100vw - 3rem)"
+                            />
+                          )}
+                          <img
+                            src={project.coverImage}
+                            alt={`${project.title} — Featured Graphic Design`}
+                            loading="lazy"
+                            decoding="async"
+                            sizes="(min-width: 1280px) calc((min(80rem, 100vw - 6rem) + 3rem) * 7 / 12 - 3rem), (min-width: 1024px) calc((100vw - 6rem + 3rem) * 7 / 12 - 3rem), calc(100vw - 3rem)"
+                            className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                          />
+                        </picture>
                       ) : (
                         <div className="w-full h-full flex items-center justify-center p-8 text-sm font-mono text-evergreen-muted">
                           Preview asset unavailable

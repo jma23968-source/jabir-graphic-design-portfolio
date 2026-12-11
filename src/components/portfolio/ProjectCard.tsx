@@ -2,23 +2,22 @@ import React, { useState } from 'react';
 import { BehanceProject } from '../../types';
 import { ArrowUpRight, Layers } from 'lucide-react';
 import { ProjectArtworkFallback } from './ProjectArtworkFallback';
+import { getProjectImageSizes } from '../../utils/projectImages';
 
 interface ProjectCardProps {
   project: BehanceProject;
   onSelect: (project: BehanceProject, triggerEl?: HTMLElement | null) => void;
-  index: number;
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({
   project,
   onSelect,
-  index,
 }) => {
   const [imageError, setImageError] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
 
   const hasDirectImage = !!project.coverImage && !imageError;
-  const isPriority = index < 2;
+  const imageSizes = getProjectImageSizes(project.gridSpan);
 
   return (
     <div className={project.gridSpan || 'md:col-span-6'}>
@@ -40,24 +39,29 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           {hasDirectImage ? (
             <>
               {!imageLoaded && (
-                <div className="absolute inset-0 bg-ivory-soft flex items-center justify-center">
-                  <span className="text-xs font-mono text-evergreen-muted">
-                    Loading artwork...
-                  </span>
-                </div>
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-br from-ivory-soft via-ivory to-ivory-soft"
+                />
               )}
 
-              <img
-                src={project.coverImage}
-                alt={`${project.title} — ${project.categoryLabel} by Jabir Mahmud Kawsar`}
-                onError={() => setImageError(true)}
-                onLoad={() => setImageLoaded(true)}
-                loading={isPriority ? 'eager' : 'lazy'}
-                decoding="async"
-                className={`w-full h-full object-cover object-center transition-transform duration-400 ease-out group-hover:scale-[1.03] group-focus-visible:scale-[1.03] ${
-                  imageLoaded ? 'opacity-100' : 'opacity-0'
-                }`}
-              />
+              <picture className="absolute inset-0 block h-full w-full">
+                {project.coverImageSrcSet && (
+                  <source type="image/webp" srcSet={project.coverImageSrcSet} sizes={imageSizes} />
+                )}
+                <img
+                  src={project.coverImage}
+                  alt={`${project.title} — ${project.categoryLabel} by Jabir Mahmud Kawsar`}
+                  onError={() => setImageError(true)}
+                  onLoad={() => setImageLoaded(true)}
+                  loading="lazy"
+                  decoding="async"
+                  sizes={imageSizes}
+                  className={`w-full h-full object-cover object-center transition-transform duration-400 ease-out group-hover:scale-[1.03] group-focus-visible:scale-[1.03] ${
+                    imageLoaded ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
+              </picture>
             </>
           ) : (
             <ProjectArtworkFallback project={project} />

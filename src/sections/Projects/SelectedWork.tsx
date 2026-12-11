@@ -105,12 +105,11 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onSelectProject }) =
             key={activeCategory}
             className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-7"
           >
-            {filteredProjects.map((project, index) => (
+            {filteredProjects.map((project) => (
               <ProjectCard
                 key={project.id}
                 project={project}
                 onSelect={onSelectProject}
-                index={index}
               />
             ))}
           </div>

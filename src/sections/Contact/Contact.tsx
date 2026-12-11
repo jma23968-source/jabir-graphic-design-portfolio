@@ -132,9 +132,9 @@ export const Contact: React.FC = () => {
         </div>
 
         {/* 2-Column Contact Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="grid min-w-0 grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-14">
           {/* Left Column: Direct Channels (5 cols) */}
-          <div className="lg:col-span-5 space-y-8 reveal-on-scroll">
+          <div className="min-w-0 space-y-8 reveal-on-scroll lg:col-span-5">
             <div className="divide-y divide-ivory/12 border-y border-ivory/12">
               {/* Email */}
               <div className="py-5 flex items-center justify-between gap-3">
@@ -239,7 +239,7 @@ export const Contact: React.FC = () => {
           </div>
 
           {/* Right Column: Frosted Evergreen Panel + Warm Ivory Form Fields (7 cols) */}
-          <div className="lg:col-span-7 glass-evergreen-card rounded-2xl p-6 sm:p-8 reveal-on-scroll" data-delay="200">
+          <div className="min-w-0 rounded-2xl p-6 glass-evergreen-card reveal-on-scroll sm:p-8 lg:col-span-7">
             <div className="pb-5 mb-6 border-b border-ivory/12">
               <h3 className="font-heading font-bold text-xl text-ivory">
                 Send a Message
